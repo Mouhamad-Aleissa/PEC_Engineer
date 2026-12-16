@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">لوحة التحكم وإعداد المحتوى | PEC Engineering</title>
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Roboto:wght@400;500;700&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Roboto:wght@400;500;700&display=swap)" rel="stylesheet">
+<link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)">
+<style>
+  :root {
+    --navy-eng: #0F2447;
+    --navy-dark: #0A1931;
+    --navy-hover: #1B3B70;
+    --silver-metal: #C0C8D2;
+    --silver-border: #D5DCE4;
+    --silver-light: #E6EBF1;
+    --bg-page: #F3F5F8;
+    --surface: #FFFFFF;
+    --subtab: #F1F4F8;
+    --text-main: #1E293B;
+    --text-muted: #5A6779;
+    --danger: #B91C1C;
+    --danger-bg: #FEF2F2;
+    --success: #15803D;
+    --success-bg: #F0FDF4;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Roboto', sans-serif;
+  }
+
+  html[dir="ltr"] * {
+    font-family: 'Roboto', 'Cairo', sans-serif;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* الهيدر العلوي */
+  .admin-topbar {
+    background: var(--navy-eng);
+    color: #ffffff;
+    border-bottom: 3px solid var(--silver-metal);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 14px rgba(15, 36, 71, 0.16);
+  }
+
+  .admin-topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-box {
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    color: var(--navy-eng);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .brand-box strong { font-size: 14px; }
+  .brand-box span { font-size: 7px; margin-top: 2px; color: var(--text-muted); }
+
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .brand-title p {
+    font-size: 12px;
+    color: var(--silver-metal);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-light {
+    background: #ffffff;
+    color: var(--navy-eng);
+  }
+  .btn-light:hover {
+    background: var(--silver-light);
+  }
+
+  .btn-outline-light {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(192, 200, 210, 0.4);
+  }
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-navy {
+    background: var(--navy-eng);
+    color: #ffffff;
+  }
+  .btn-navy:hover {
+    background: var(--navy-hover);
+  }
+
+  .btn-soft {
+    background: var(--subtab);
+    color: var(--navy-eng);
+    border-color: var(--silver-border);
+  }
+  .btn-soft:hover {
+    background: var(--navy-eng);
+    color: #ffffff;
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: #FECACA;
+  }
+  .btn-danger:hover {
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  /* التخطيط الرئيسي */
+  .admin-layout {
+    max-width: 1440px;
+    width: 100%;
+    margin: 22px auto 50px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    flex: 1;
+    align-items: start;
+  }
+
+  /* الشريط الجانبي */
+  .admin-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--silver-border);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 5px;
+    padding: 14px;
+    position: sticky;
+    top: 84px;
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.04);
+  }
+
+  .sidebar-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 10px 10px 10px;
+    border-bottom: 1px solid var(--silver-light);
+    margin-bottom: 10px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-tab-btn {
+    width: 100%;
+    text-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--subtab);
+    color: var(--navy-eng);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-tab-btn .tab-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .nav-tab-btn .badge-count {
+    background: #ffffff;
+    color: var(--navy-eng);
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    border: 1px solid var(--silver-border);
+  }
+
+  .nav-tab-btn:hover,
+  .nav-tab-btn.is-active {
+    background: var(--navy-eng);
+    color: #ffffff;
+  }
+
+  .nav-tab-btn.is-active .badge-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .sidebar-stats {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--silver-light);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-mini {
+    background: #F8FAFC;
+    border: 1px solid var(--silver-border);
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-mini strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--navy-eng);
+  }
+
+  .stat-mini span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* منطقة المحتوى */
+  .admin-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--silver-border);
+    border-radius: 5px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.04);
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--silver-light);
+  }
+
+  .panel-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy-eng);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .panel-head p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* النماذج والحقول */
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .field-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .field-group label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-eng);
+  }
+
+  .field-group input[type="text"],
+  .field-group input[type="email"],
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--silver-metal);
+    border-radius: 4px;
+    font-size: 13.5px;
+    background: #F8FAFC;
+    color: var(--text-main);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--navy-eng);
+    box-shadow: 0 0 0 3px rgba(15, 36, 71, 0.08);
+  }
+
+  .field-group textarea {
+    min-height: 95px;
+    resize: vertical;
+  }
+
+  .ltr-input {
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* إدارة الصور والمعارض */
+  .img-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .img-input-row input[type="text"] {
+    flex: 1;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .file-upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    background: var(--subtab);
+    border: 1px solid var(--silver-metal);
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .file-upload-label:hover {
+    background: var(--navy-eng);
+    color: #ffffff;
+  }
+
+  .img-preview-thumb {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--silver-border);
+    background: #EEF2F6;
+    margin-top: 6px;
+  }
+
+  .gallery-editor-box {
+    background: #F8FAFC;
+    border: 1px solid var(--silver-border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+
+  .gallery-items-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .gallery-card-item {
+    background: #ffffff;
+    border: 1px solid var(--silver-border);
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gallery-card-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #EEF2F6;
+  }
+
+  /* بطاقات العناصر في القوائم */
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .item-row-card {
+    background: #F8FAFC;
+    border: 1px solid var(--silver-border);
+    border-inline-start: 4px solid var(--navy-eng);
+    border-radius: 4px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .item-row-card:hover {
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 36, 71, 0.06);
+  }
+
+  .item-row-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .item-row-thumb {
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--silver-metal);
+    background: #E2E8F0;
+    flex-shrink: 0;
+  }
+
+  .item-row-text h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    margin-bottom: 3px;
+  }
+
+  .item-row-text p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .item-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* شريط الفلترة */
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    background: #F8FAFC;
+    padding: 12px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--silver-border);
+  }
+
+  .filter-bar select,
+  .filter-bar input {
+    padding: 8px 12px;
+    border: 1px solid var(--silver-metal);
+    border-radius: 4px;
+    font-size: 13px;
+    background: #ffffff;
+  }
+
+  /* المودال (Modal) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 49, 0.65);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 880px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 16px 24px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--silver-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy-eng);
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .modal-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .modal-footer {
+    padding: 14px 24px;
+    background: #F8FAFC;
+    border-top: 1px solid var(--silver-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* صفوف البيانات الوصفية Meta */
+  .meta-pair-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1.4fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .meta-pair-row input {
+    padding: 7px 10px;
+    border: 1px solid var(--silver-metal);
+    border-radius: 3px;
+    font-size: 12.5px;
+  }
+
+  /* Toast إشعار */
+  .toast-banner {
+    position: fixed;
+    bottom: 24px;
+    inset-inline-end: 24px;
+    background: var(--navy-eng);
+    color: #ffffff;
+    border-inline-start: 4px solid #22C55E;
+    padding: 13px 20px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(15, 36, 71, 0.25);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast-banner.is-shown {
+    display: flex;
+  }
+
+  .code-export-box {
+    width: 100%;
+    height: 300px;
+    font-family: monospace;
+    font-size: 12px;
+    direction: ltr;
+    text-align: left;
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 14px;
+    border-radius: 4px;
+    border: 1px solid var(--navy-eng);
+  }
+
+  @media (max-width: 960px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { position: static; }
+    .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    .meta-pair-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="admin-topbar">
+  <div class="admin-topbar-inner">
+    <div class="brand-area">
+      <div class="brand-box">
+        <strong>PEC</strong>
+        <span>ADMIN</span>
+      </div>
+      <div class="brand-title">
+        <h1 id="topHeaderTitle">لوحة التحكم وإعداد المحتوى الهندسي</h1>
+        <p id="topHeaderSub">إدارة التصنيفات، المشاريع، معارض الصور، الخدمات الأساسية، والخبراء</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-outline-light" onclick="toggleAdminLang()" id="langSwitchBtn">
+        <i class="fa-solid fa-globe"></i>
+        <span>English</span>
+      </button>
+      <a href="index.html?lang=ar" target="_blank" class="btn btn-light" id="livePreviewLink">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span id="livePreviewText">معاينة الموقع الحي</span>
+      </a>
+      <button type="button" class="btn btn-outline-light" onclick="confirmResetData()">
+        <i class="fa-solid fa-rotate-left"></i>
+        <span id="resetBtnText">استعادة الافتراضي</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MAIN LAYOUT ================= -->
+<div class="admin-layout">
+  <!-- الشريط الجانبي -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-label" id="sidebarLabelText">أقسام إدارة البوابة</div>
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab-btn is-active" data-tab="categories" onclick="switchAdminTab('categories')">
+        <span class="tab-title"><i class="fa-solid fa-folder-tree"></i> <span id="tabCategoriesText">التصنيفات الرئيسية</span></span>
+        <span class="badge-count" id="countCategories">0</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-tab="projects" onclick="switchAdminTab('projects')">
+        <span class="tab-title"><i class="fa-solid fa-diagram-project"></i> <span id="tabProjectsText">المشاريع ومعارض الصور</span></span>
+        <span class="badge-count" id="countProjects">0</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-tab="services" onclick="switchAdminTab('services')">
+        <span class="tab-title"><i class="fa-solid fa-compass-drafting"></i> <span id="tabServicesText">الخدمات الأساسية</span></span>
+        <span class="badge-count" id="countServices">0</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-tab="experts" onclick="switchAdminTab('experts')">
+        <span class="tab-title"><i class="fa-solid fa-user-tie"></i> <span id="tabExpertsText">الخبراء والهيئة</span></span>
+        <span class="badge-count" id="countExperts">0</span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-tab="general" onclick="switchAdminTab('general')">
+        <span class="tab-title"><i class="fa-solid fa-images"></i> <span id="tabGeneralText">صور الواجهة والترحيب</span></span>
+        <span class="badge-count"><i class="fa-solid fa-gear"></i></span>
+      </button>
+      <button type="button" class="nav-tab-btn" data-tab="publish" onclick="switchAdminTab('publish')">
+        <span class="tab-title"><i class="fa-solid fa-code"></i> <span id="tabPublishText">تصدير ملف البيانات للنشر</span></span>
+        <span class="badge-count">JS</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-stats">
+      <div class="stat-mini">
+        <strong id="statTotalCats">0</strong>
+        <span id="statCatsLabel">تصنيف هندسي</span>
+      </div>
+      <div class="stat-mini">
+        <strong id="statTotalPhotos">0</strong>
+        <span id="statPhotosLabel">صورة في المعارض</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- منطقة المحتوى -->
+  <main class="admin-main" id="adminMainContent"></main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-backdrop" id="editorModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">تحرير</h3>
+      <button type="button" class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- إشعار الحفظ -->
+<div class="toast-banner" id="toastBanner">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toastText">تم حفظ التغييرات وتحديث الموقع بنجاح!</span>
+</div>
+
+<script src="shared-data.js"></script>
+<script>
+  // تحديد اللغة تلقائياً من الرابط (?lang=en / ?lang=ar) أو من localStorage المشترك مع الموقع
+  function detectInitialLang() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = urlParams.get("lang");
+    if (paramLang === "en" || paramLang === "ar") {
+      localStorage.setItem("PEC_PORTAL_LANG", paramLang);
+      return paramLang;
+    }
+    const storedLang = localStorage.getItem("PEC_PORTAL_LANG") || localStorage.getItem("pec_lang") || localStorage.getItem("lang");
+    if (storedLang === "en" || storedLang === "ar") return storedLang;
+    return "en";
+  }
+
+  let adminLang = detectInitialLang();
+
+  const ADMIN_I18N = {
+    ar: {
+      pageTitle: "لوحة التحكم وإعداد المحتوى | PEC Engineering",
+      topHeaderTitle: "لوحة التحكم وإعداد المحتوى الهندسي",
+      topHeaderSub: "إدارة التصنيفات، المشاريع، معارض الصور، الخدمات الأساسية، والخبراء",
+      langSwitchBtn: "English",
+      livePreviewText: "معاينة الموقع الحي",
+      resetBtnText: "استعادة الافتراضي",
+      sidebarLabel: "أقسام إدارة البوابة",
+      tabCategories: "التصنيفات الرئيسية",
+      tabProjects: "المشاريع ومعارض الصور",
+      tabServices: "الخدمات الأساسية",
+      tabExperts: "الخبراء والهيئة",
+      tabGeneral: "صور الواجهة والترحيب",
+      tabPublish: "تصدير ملف البيانات للنشر",
+      statCats: "تصنيف هندسي",
+      statPhotos: "صورة في المعارض",
+      toastSaved: "تم حفظ التغييرات وتحديث الموقع بنجاح!",
+      cancel: "إلغاء",
+      edit: "تعديل",
+      delete: "حذف",
+      uploadImg: "اختيار صورة",
+
+      // Categories
+      catHeadTitle: "إدارة التصنيفات الرئيسية للمشاريع",
+      catHeadSub: "أضف تصنيفات جديدة (مثل: مشاريع الطاقة الشمسية، الجسور، البنى التحتية...) أو عدّل التصنيفات الحالية وصور البانر الخاصة بها.",
+      catAddBtn: "إضافة تصنيف جديد",
+      catEditBtn: "تعديل التصنيف",
+      catEmpty: "لا توجد تصنيفات حالياً. اضغط على إضافة تصنيف جديد.",
+      catProjectsCount: "مشاريع",
+      catModalAdd: "إضافة تصنيف هندسي جديد",
+      catModalEdit: "تعديل التصنيف الهندسي",
+      catSaveBtn: "حفظ التصنيف",
+      catBannerLabel: "صورة البانر الرئيسية للتصنيف (مسار الملف أو رفع صورة)",
+      catAlertReq: "يرجى إدخال اسم التصنيف باللغتين العربية والإنجليزية.",
+      catUpdated: "تم تحديث التصنيف بنجاح",
+      catAdded: "تمت إضافة التصنيف الجديد بنجاح",
+      catDeleted: "تم حذف التصنيف بنجاح",
+      catDelConfirm: (name, count) => `هل أنت متأكد من حذف تصنيف "${name}" وجميع المشاريع بداخله (${count} مشاريع)؟`,
+
+      // Projects
+      projHeadTitle: "إدارة المشاريع ومعارض الصور",
+      projHeadSub: "أضف مشاريع جديدة لأي تصنيف، أو افتح أي مشروع لإضافة صور جديدة لمعرض صوره وتعديل بياناته.",
+      projAddBtn: "إضافة مشروع جديد",
+      projFilterLabel: "تصفية حسب التصنيف:",
+      projFilterAll: "جميع التصنيفات",
+      projSearchPlaceholder: "ابحث باسم المشروع...",
+      projEmpty: "لا توجد مشاريع مطابقة للبحث الحالي.",
+      projGalleryCount: "عدد صور المعرض:",
+      projEditBtn: "تعديل / إضافة صور",
+      projModalAdd: "إضافة مشروع هندسي جديد",
+      projModalEdit: "تعديل المشروع وإدارة معرض الصور",
+      projCatSelect: "التصنيف التابع له المشروع *",
+      projMainBanner: "صورة البانر الرئيسية للمشروع (Main Banner Image)",
+      projUploadMain: "رفع صورة رئيسية",
+      projMetaLabel: "البيانات التعريفية للمشروع (العميل، الموقع، القيمة، المدة...)",
+      projAddMetaBtn: "إضافة حقل بيانات جديد (مثل: التكلفة / المدة)",
+      projGalleryLabel: "معرض صور المشروع الإضافية (يمكنك إضافة أي عدد من الصور)",
+      projGalleryPlaceholder: "أدخل مسار الصورة مثل: images/projects/water/photo_03.jpg أو ارفع من جهازك",
+      projAddUrlBtn: "إضافة المسار",
+      projUploadMulti: "رفع صور من الجهاز",
+      projGalleryEmpty: "لا توجد صور إضافية في المعرض بعد. أضف صوراً من الأعلى.",
+      projSaveBtn: "حفظ المشروع والصور",
+      projUploadedBadge: "[صورة مرفوعة مباشرة من الجهاز]",
+      projRemovePhoto: "إزالة",
+      projNeedCat: "يرجى إنشاء تصنيف واحد على الأقل قبل إضافة مشروع.",
+      projAlertReq: "يرجى إدخال عنوان المشروع باللغتين العربية والإنجليزية.",
+      projUpdated: "تم تحديث المشروع ومعرض الصور بنجاح",
+      projAdded: "تمت إضافة المشروع الجديد بنجاح",
+      projDeleted: "تم حذف المشروع بنجاح",
+      projDelConfirm: (name) => `هل أنت متأكد من حذف مشروع "${name}"؟`,
+
+      // Services
+      srvHeadTitle: "إدارة الخدمات الأساسية (Core Services)",
+      srvHeadSub: "أضف خدمات هندسية جديدة أو عدّل الخدمات الحالية وصورها ومواصفاتها الفنية.",
+      srvAddBtn: "إضافة خدمة جديدة",
+      srvEditBtn: "تعديل الخدمة",
+      srvHasSubYes: "صفحة تفصيلية مستقلة مفعلة",
+      srvHasSubNo: "بطاقة عرض في صفحة الخدمات",
+      srvModalAdd: "إضافة خدمة أساسية جديدة",
+      srvModalEdit: "تعديل الخدمة الأساسية",
+      srvNumLabel: "رقم الخدمة (مثل 06)",
+      srvGroupLabel: "مجموعة العرض",
+      srvGroupSurveys: "المساحة والجيوتقني (صف علوي)",
+      srvGroupDesign: "التصميم والهندسة (صف سفلي)",
+      srvSubPageLabel: "صفحة داخلية مستقلة؟",
+      srvSubYesOpt: "نعم (تفتح صفحة كاملة عند النقر)",
+      srvSubNoOpt: "لا (بطاقة تعريفية فقط)",
+      srvImgLabel: "صورة الخدمة (مسار الملف أو رفع صورة)",
+      srvSaveBtn: "حفظ الخدمة",
+      srvAlertReq: "يرجى إدخال عنوان الخدمة باللغتين.",
+      srvSaved: "تم حفظ الخدمة بنجاح",
+      srvDeleted: "تم حذف الخدمة بنجاح",
+      srvDelConfirm: (name) => `هل تريد حذف خدمة "${name}"؟`,
+
+      // Experts
+      expHeadTitle: "إدارة الخبراء والهيئة الاستشارية",
+      expHeadSub: "أضف خبراء جدد أو عدّل السير الذاتية والصور الشخصية للخبراء الحاليين.",
+      expAddBtn: "إضافة خبير جديد",
+      expEditBtn: "تعديل السيرة",
+      expModalAdd: "إضافة خبير جديد",
+      expModalEdit: "تعديل بيانات الخبير",
+      expEmailLabel: "البريد الإلكتروني",
+      expPhotoLabel: "الصورة الشخصية للخبير",
+      expUploadPhoto: "رفع صورة",
+      expSaveBtn: "حفظ بيانات الخبير",
+      expAlertReq: "يرجى إدخال اسم الخبير باللغتين.",
+      expSaved: "تم حفظ بيانات الخبير بنجاح",
+      expDeleted: "تم حذف الخبير بنجاح",
+      expDelConfirm: (name) => `هل أنت متأكد من حذف "${name}"؟`,
+
+      // General Images
+      genHeadTitle: "صور الواجهة الرئيسية وصفحات الموقع",
+      genHeadSub: "تعديل صور لوحة الترحيب في الرئيسية، صورة الملف التعريفي، وبانر صفحة الخدمات والتواصل.",
+      genSaveBtn: "حفظ جميع الصور",
+      genSlide1: "صورة شريحة الترحيب الأولى (Our Standards)",
+      genSlide2: "صورة شريحة الترحيب الثانية (Our Alliance)",
+      genCorp: "صورة بطاقة الملف التعريفي أسفل الرئيسية (Corporate Profile)",
+      genCoreHero: "صورة البانر الرئيسي لصفحة الخدمات الأساسية (Core Services Banner)",
+      genContact: "صورة صفحة تواصل معنا (Contact Headquarters Cover)",
+      genUpload: "رفع",
+      genSaved: "تم تحديث صور الواجهة العامة بنجاح",
+
+      // Publish
+      pubHeadTitle: "تصدير ملف البيانات المحدّث للنشر (shared-data.js)",
+      pubHeadSub: "عند الانتهاء من إضافة جميع المشاريع والصور، يمكنك تحميل ملف <strong>shared-data.js</strong> المحدّث واستبداله على الاستضافة ليظهر المحتوى الجديد لجميع الزوار بشكل دائم.",
+      pubCopyBtn: "نسخ الكود",
+      pubDownloadBtn: "تحميل ملف shared-data.js",
+      pubCopied: "تم نسخ كود shared-data.js إلى الحافظة!",
+      pubDownloaded: "تم تحميل ملف shared-data.js بنجاح!",
+      resetConfirm: "هل أنت متأكد من استعادة البيانات الافتراضية الأصلية للموقع؟ سيتم مسح التعديلات المحفوظة في المتصفح.",
+      resetDone: "تمت استعادة البيانات الافتراضية للموقع."
+    },
+    en: {
+      pageTitle: "Admin Panel & Content Management | PEC Engineering",
+      topHeaderTitle: "Engineering Content & Portal Control Panel",
+      topHeaderSub: "Manage categories, projects, photo galleries, core services, and experts",
+      langSwitchBtn: "العربية",
+      livePreviewText: "Live Site Preview",
+      resetBtnText: "Reset Defaults",
+      sidebarLabel: "Portal Management Sections",
+      tabCategories: "Main Categories",
+      tabProjects: "Projects & Photo Galleries",
+      tabServices: "Core Services",
+      tabExperts: "Experts & Board",
+      tabGeneral: "Hero & General Images",
+      tabPublish: "Export Data File for Deployment",
+      statCats: "Categories",
+      statPhotos: "Gallery Photos",
+      toastSaved: "Changes saved and website updated successfully!",
+      cancel: "Cancel",
+      edit: "Edit",
+      delete: "Delete",
+      uploadImg: "Choose Image",
+
+      // Categories
+      catHeadTitle: "Manage Main Project Categories",
+      catHeadSub: "Add new categories (e.g., Solar Energy, Bridges, Infrastructure...) or edit existing categories and their banner images.",
+      catAddBtn: "Add New Category",
+      catEditBtn: "Edit Category",
+      catEmpty: "No categories found. Click Add New Category to begin.",
+      catProjectsCount: "projects",
+      catModalAdd: "Add New Engineering Category",
+      catModalEdit: "Edit Engineering Category",
+      catSaveBtn: "Save Category",
+      catBannerLabel: "Category Main Banner Image (File path or upload)",
+      catAlertReq: "Please enter the category name in both Arabic and English.",
+      catUpdated: "Category updated successfully",
+      catAdded: "New category added successfully",
+      catDeleted: "Category deleted successfully",
+      catDelConfirm: (name, count) => `Are you sure you want to delete category "${name}" and all ${count} projects inside it?`,
+
+      // Projects
+      projHeadTitle: "Manage Projects & Photo Galleries",
+      projHeadSub: "Add new projects to any category, or open any project to add gallery photos and update its details.",
+      projAddBtn: "Add New Project",
+      projFilterLabel: "Filter by Category:",
+      projFilterAll: "All Categories",
+      projSearchPlaceholder: "Search by project title...",
+      projEmpty: "No projects match the current search filter.",
+      projGalleryCount: "Gallery Photos:",
+      projEditBtn: "Edit / Add Photos",
+      projModalAdd: "Add New Engineering Project",
+      projModalEdit: "Edit Project & Manage Photo Gallery",
+      projCatSelect: "Parent Category *",
+      projMainBanner: "Project Main Banner Image",
+      projUploadMain: "Upload Main Image",
+      projMetaLabel: "Project Metadata (Client, Location, Value, Duration...)",
+      projAddMetaBtn: "Add Metadata Field (e.g. Cost / Duration)",
+      projGalleryLabel: "Additional Project Photo Gallery (Add any number of photos)",
+      projGalleryPlaceholder: "Enter image path e.g. images/projects/water/photo_03.jpg or upload",
+      projAddUrlBtn: "Add Path",
+      projUploadMulti: "Upload from Device",
+      projGalleryEmpty: "No additional gallery photos yet. Add photos above.",
+      projSaveBtn: "Save Project & Photos",
+      projUploadedBadge: "[Uploaded directly from device]",
+      projRemovePhoto: "Remove",
+      projNeedCat: "Please create at least one category before adding a project.",
+      projAlertReq: "Please enter the project title in both Arabic and English.",
+      projUpdated: "Project and photo gallery updated successfully",
+      projAdded: "New project added successfully",
+      projDeleted: "Project deleted successfully",
+      projDelConfirm: (name) => `Are you sure you want to delete project "${name}"?`,
+
+      // Services
+      srvHeadTitle: "Manage Core Services",
+      srvHeadSub: "Add new engineering services or edit existing services, images, and technical specifications.",
+      srvAddBtn: "Add New Service",
+      srvEditBtn: "Edit Service",
+      srvHasSubYes: "Dedicated sub-page enabled",
+      srvHasSubNo: "Card view on Services page",
+      srvModalAdd: "Add New Core Service",
+      srvModalEdit: "Edit Core Service",
+      srvNumLabel: "Service Number (e.g. 06)",
+      srvGroupLabel: "Display Group",
+      srvGroupSurveys: "Surveying & Geotechnical (Top Row)",
+      srvGroupDesign: "Design & Engineering (Bottom Row)",
+      srvSubPageLabel: "Dedicated Sub-Page?",
+      srvSubYesOpt: "Yes (Opens full page on click)",
+      srvSubNoOpt: "No (Info card only)",
+      srvImgLabel: "Service Image (File path or upload)",
+      srvSaveBtn: "Save Service",
+      srvAlertReq: "Please enter the service title in both languages.",
+      srvSaved: "Service saved successfully",
+      srvDeleted: "Service deleted successfully",
+      srvDelConfirm: (name) => `Are you sure you want to delete service "${name}"?`,
+
+      // Experts
+      expHeadTitle: "Manage Experts & Advisory Board",
+      expHeadSub: "Add new experts or edit biographies and profile photos of existing experts.",
+      expAddBtn: "Add New Expert",
+      expEditBtn: "Edit Bio",
+      expModalAdd: "Add New Expert",
+      expModalEdit: "Edit Expert Profile",
+      expEmailLabel: "Email Address",
+      expPhotoLabel: "Expert Profile Photo",
+      expUploadPhoto: "Upload Photo",
+      expSaveBtn: "Save Expert Profile",
+      expAlertReq: "Please enter the expert name in both languages.",
+      expSaved: "Expert profile saved successfully",
+      expDeleted: "Expert deleted successfully",
+      expDelConfirm: (name) => `Are you sure you want to delete "${name}"?`,
+
+      // General Images
+      genHeadTitle: "Homepage Hero & General Site Images",
+      genHeadSub: "Update homepage welcome slider images, corporate profile image, and services/contact banners.",
+      genSaveBtn: "Save All Images",
+      genSlide1: "Welcome Slide 1 Image (Our Standards)",
+      genSlide2: "Welcome Slide 2 Image (Our Alliance)",
+      genCorp: "Home Corporate Profile Card Image",
+      genCoreHero: "Core Services Page Hero Banner",
+      genContact: "Contact Headquarters Cover Image",
+      genUpload: "Upload",
+      genSaved: "General site images updated successfully",
+
+      // Publish
+      pubHeadTitle: "Export Updated Data File for Deployment (shared-data.js)",
+      pubHeadSub: "Once you finish adding all projects and photos, download the updated <strong>shared-data.js</strong> file and replace it on your hosting server to publish permanently.",
+      pubCopyBtn: "Copy Code",
+      pubDownloadBtn: "Download shared-data.js",
+      pubCopied: "shared-data.js code copied to clipboard!",
+      pubDownloaded: "shared-data.js downloaded successfully!",
+      resetConfirm: "Are you sure you want to restore the original default site data? Browser-saved edits will be cleared.",
+      resetDone: "Default website data has been restored."
+    }
+  };
+
+  function t(key) {
+    return ADMIN_I18N[adminLang][key] || ADMIN_I18N.ar[key] || key;
+  }
+
+  function applyAdminLanguageUI() {
+    document.documentElement.lang = adminLang;
+    document.documentElement.dir = adminLang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("pageTitle").innerText = t("pageTitle");
+    document.getElementById("topHeaderTitle").innerText = t("topHeaderTitle");
+    document.getElementById("topHeaderSub").innerText = t("topHeaderSub");
+    document.querySelector("#langSwitchBtn span").innerText = t("langSwitchBtn");
+    document.getElementById("livePreviewText").innerText = t("livePreviewText");
+    document.getElementById("livePreviewLink").href = `index.html?lang=${adminLang}`;
+    document.getElementById("resetBtnText").innerText = t("resetBtnText");
+    document.getElementById("sidebarLabelText").innerText = t("sidebarLabel");
+    document.getElementById("tabCategoriesText").innerText = t("tabCategories");
+    document.getElementById("tabProjectsText").innerText = t("tabProjects");
+    document.getElementById("tabServicesText").innerText = t("tabServices");
+    document.getElementById("tabExpertsText").innerText = t("tabExperts");
+    document.getElementById("tabGeneralText").innerText = t("tabGeneral");
+    document.getElementById("tabPublishText").innerText = t("tabPublish");
+    document.getElementById("statCatsLabel").innerText = t("statCats");
+    document.getElementById("statPhotosLabel").innerText = t("statPhotos");
+  }
+
+  function toggleAdminLang() {
+    adminLang = adminLang === "ar" ? "en" : "ar";
+    localStorage.setItem("PEC_PORTAL_LANG", adminLang);
+
+    const url = new URL(window.location);
+    url.searchParams.set("lang", adminLang);
+    window.history.replaceState({}, "", url);
+
+    applyAdminLanguageUI();
+    renderCurrentTab();
+  }
+
+  let db = getPecData();
+  let currentTab = "categories";
+  let selectedCategoryFilter = "all";
+  let projectSearchQuery = "";
+
+  function showToast(msg = t("toastSaved")) {
+    const toast = document.getElementById("toastBanner");
+    document.getElementById("toastText").innerText = msg;
+    toast.classList.add("is-shown");
+    setTimeout(() => toast.classList.remove("is-shown"), 3200);
+  }
+
+  function persistAndRefresh(msg) {
+    if (savePecData(db)) {
+      updateSidebarCounters();
+      renderCurrentTab();
+      showToast(msg);
+    }
+  }
+
+  function updateSidebarCounters() {
+    const totalCats = db.portfolio.length;
+    const totalProjs = db.portfolio.reduce((acc, c) => acc + (c.items ? c.items.length : 0), 0);
+    const totalSrvs = db.coreServices.services.length;
+    const totalExps = db.experts.length;
+    const totalGalleryPhotos = db.portfolio.reduce((acc, c) => {
+      return acc + (c.items || []).reduce((s, item) => s + (item.gallery ? item.gallery.length : 0), 0);
+    }, 0);
+
+    document.getElementById("countCategories").innerText = totalCats;
+    document.getElementById("countProjects").innerText = totalProjs;
+    document.getElementById("countServices").innerText = totalSrvs;
+    document.getElementById("countExperts").innerText = totalExps;
+    document.getElementById("statTotalCats").innerText = totalCats;
+    document.getElementById("statTotalPhotos").innerText = totalGalleryPhotos;
+  }
+
+  function switchAdminTab(tabName) {
+    currentTab = tabName;
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.tab === tabName);
+    });
+    renderCurrentTab();
+  }
+
+  function renderCurrentTab() {
+    if (currentTab === "categories") renderCategoriesTab();
+    else if (currentTab === "projects") renderProjectsTab();
+    else if (currentTab === "services") renderServicesTab();
+    else if (currentTab === "experts") renderExpertsTab();
+    else if (currentTab === "general") renderGeneralImagesTab();
+    else if (currentTab === "publish") renderPublishTab();
+  }
+
+  function handleImageFileUpload(event, targetInputId, previewImgId = null) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const dataUrl = e.target.result;
+      const inp = document.getElementById(targetInputId);
+      if (inp) inp.value = dataUrl;
+      if (previewImgId) {
+        const img = document.getElementById(previewImgId);
+        if (img) img.src = dataUrl;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openModal(title, bodyHtml, footerHtml) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalBody").innerHTML = bodyHtml;
+    document.getElementById("modalFooter").innerHTML = footerHtml;
+    document.getElementById("editorModal").classList.add("is-open");
+  }
+
+  function closeModal() {
+    document.getElementById("editorModal").classList.remove("is-open");
+  }
+
+  /* =========================================================================
+1. تبويب إدارة التصنيفات (Categories)
+     ========================================================================= */
+  function renderCategoriesTab() {
+    const main = document.getElementById("adminMainContent");
+    const otherLang = adminLang === "ar" ? "en" : "ar";
+
+    const rowsHtml = db.portfolio.map((cat, idx) => `
+      <div class="item-row-card">
+        <div class="item-row-info">
+          <img class="item-row-thumb" src="${cat.heroImage}" onerror="this.src='[https://placehold.co/150x100/0F2447/FFFFFF?text=PEC](https://placehold.co/150x100/0F2447/FFFFFF?text=PEC)'" alt="">
+          <div class="item-row-text">
+            <h4>${cat.title[adminLang]} <span style="color:#64748B; font-weight:500;">| ${cat.title[otherLang]}</span></h4>
+            <p>${cat.heroCaption[adminLang]} • <strong>(${(cat.items || []).length} ${t("catProjectsCount")})</strong></p>
+          </div>
+        </div>
+        <div class="item-row-actions">
+          <button type="button" class="btn btn-soft" onclick="openCategoryModal(${idx})">
+            <i class="fa-solid fa-pen"></i> ${t("catEditBtn")}
+          </button>
+          <button type="button" class="btn btn-danger" onclick="deleteCategory(${idx})">
+            <i class="fa-solid fa-trash"></i> ${t("delete")}
+          </button>
+        </div>
+      </div>
+    `).join("");
+
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-folder-tree"></i> ${t("catHeadTitle")}</h2>
+            <p>${t("catHeadSub")}</p>
+          </div>
+          <button type="button" class="btn btn-navy" onclick="openCategoryModal(null)">
+            <i class="fa-solid fa-plus"></i> ${t("catAddBtn")}
+          </button>
+        </div>
+        <div class="items-list">
+          ${rowsHtml || `<p style="color:#64748B;">${t("catEmpty")}</p>`}
+        </div>
+      </section>
+    `;
+  }
+
+  function openCategoryModal(catIndex = null) {
+    const isEdit = catIndex !== null;
+    const cat = isEdit ? db.portfolio[catIndex] : {
+      id: "cat_" + Date.now(),
+      title: { en: "", ar: "" },
+      heroCaption: { en: "", ar: "" },
+      heroImage: "images/projects/water/cat_water_banner.jpg",
+      items: []
+    };
+
+    const bodyHtml = `
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>اسم التصنيف (بالعربية) *</label>
+          <input type="text" id="catTitleAr" value="${cat.title.ar}" placeholder="مثال: مشاريع الطاقة المتجددة" required>
+        </div>
+        <div class="field-group">
+          <label>Category Name (English) *</label>
+          <input type="text" id="catTitleEn" class="ltr-input" value="${cat.title.en}" placeholder="e.g. Renewable Energy Projects" required>
+        </div>
+        <div class="field-group">
+          <label>الوصف المختصر للبانر (بالعربية)</label>
+          <input type="text" id="catCapAr" value="${cat.heroCaption.ar}" placeholder="وصف يظهر أسفل صورة البانر الرئيسية">
+        </div>
+        <div class="field-group">
+          <label>Banner Caption (English)</label>
+          <input type="text" id="catCapEn" class="ltr-input" value="${cat.heroCaption.en}" placeholder="Short caption displayed on banner">
+        </div>
+        <div class="field-group full">
+          <label>${t("catBannerLabel")}</label>
+          <div class="img-input-row">
+            <input type="text" id="catHeroImgInput" value="${cat.heroImage}" oninput="document.getElementById('catHeroPreview').src=this.value">
+            <label class="file-upload-label">
+              <i class="fa-solid fa-upload"></i> ${t("uploadImg")}
+              <input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'catHeroImgInput', 'catHeroPreview')">
+            </label>
+          </div>
+          <img id="catHeroPreview" class="img-preview-thumb" src="${cat.heroImage}" onerror="this.src='[https://placehold.co/600x200/0F2447/FFFFFF?text=Banner+Preview](https://placehold.co/600x200/0F2447/FFFFFF?text=Banner+Preview)'">
+        </div>
+      </div>
+    `;
+
+    const footerHtml = `
+      <button type="button" class="btn btn-soft" onclick="closeModal()">${t("cancel")}</button>
+      <button type="button" class="btn btn-navy" onclick="saveCategoryForm(${isEdit ? catIndex : 'null'})">
+        <i class="fa-solid fa-floppy-disk"></i> ${t("catSaveBtn")}
+      </button>
+    `;
+
+    openModal(isEdit ? t("catModalEdit") : t("catModalAdd"), bodyHtml, footerHtml);
+  }
+
+  function saveCategoryForm(catIndex) {
+    const titleAr = document.getElementById("catTitleAr").value.trim();
+    const titleEn = document.getElementById("catTitleEn").value.trim();
+    if (!titleAr || !titleEn) {
+      alert(t("catAlertReq"));
+      return;
+    }
+
+    const capAr = document.getElementById("catCapAr").value.trim() || titleAr;
+    const capEn = document.getElementById("catCapEn").value.trim() || titleEn;
+    const heroImage = document.getElementById("catHeroImgInput").value.trim() || "images/projects/water/cat_water_banner.jpg";
+
+    if (catIndex !== null) {
+      db.portfolio[catIndex].title = { ar: titleAr, en: titleEn };
+      db.portfolio[catIndex].heroCaption = { ar: capAr, en: capEn };
+      db.portfolio[catIndex].heroImage = heroImage;
+    } else {
+      db.portfolio.push({
+        id: "cat_" + Date.now(),
+        title: { ar: titleAr, en: titleEn },
+        heroCaption: { ar: capAr, en: capEn },
+        heroImage: heroImage,
+        items: []
+      });
+    }
+
+    closeModal();
+    persistAndRefresh(catIndex !== null ? t("catUpdated") : t("catAdded"));
+  }
+
+  function deleteCategory(catIndex) {
+    const cat = db.portfolio[catIndex];
+    if (confirm(t("catDelConfirm")(cat.title[adminLang], cat.items.length))) {
+      db.portfolio.splice(catIndex, 1);
+      persistAndRefresh(t("catDeleted"));
+    }
+  }
+
+  /* =========================================================================
+2. تبويب إدارة المشاريع ومعارض الصور (Projects & Galleries)
+     ========================================================================= */
+  function renderProjectsTab() {
+    const main = document.getElementById("adminMainContent");
+    const otherLang = adminLang === "ar" ? "en" : "ar";
+
+    const catOptions = db.portfolio.map(c =>
+      `<option value="${c.id}" ${selectedCategoryFilter === c.id ? "selected" : ""}>${c.title[adminLang]} (${c.title[otherLang]})</option>`
+    ).join("");
+
+    let flatProjects = [];
+    db.portfolio.forEach((cat, cIdx) => {
+      if (selectedCategoryFilter !== "all" && cat.id !== selectedCategoryFilter) return;
+      (cat.items || []).forEach((item, pIdx) => {
+        const q = projectSearchQuery.toLowerCase();
+        if (q && !item.title.ar.toLowerCase().includes(q) && !item.title.en.toLowerCase().includes(q)) return;
+        flatProjects.push({ cat, cIdx, item, pIdx });
+      });
+    });
+
+    const listHtml = flatProjects.map(({ cat, cIdx, item, pIdx }) => {
+      const galCount = (item.gallery || []).length;
+      return `
+        <div class="item-row-card">
+          <div class="item-row-info">
+            <img class="item-row-thumb" src="${item.image}" onerror="this.src='[https://placehold.co/150x100/0F2447/FFFFFF?text=Project](https://placehold.co/150x100/0F2447/FFFFFF?text=Project)'" alt="">
+            <div class="item-row-text">
+              <h4>${item.title[adminLang]}</h4>
+              <p style="color:#475569; margin-bottom:3px;">${item.title[otherLang]}</p>
+              <p>
+                <span style="background:#E2E8F0; color:#0F2447; padding:2px 8px; border-radius:3px; font-weight:700; font-size:11px;">${cat.title[adminLang]}</span>
+                &nbsp;•&nbsp;
+                <span><i class="fa-regular fa-images"></i> ${t("projGalleryCount")} <strong>${galCount}</strong></span>
+              </p>
+            </div>
+          </div>
+          <div class="item-row-actions">
+            <button type="button" class="btn btn-soft" onclick="openProjectModal(${cIdx}, ${pIdx})">
+              <i class="fa-solid fa-images"></i> ${t("projEditBtn")}
+            </button>
+            <button type="button" class="btn btn-danger" onclick="deleteProject(${cIdx}, ${pIdx})">
+              <i class="fa-solid fa-trash"></i> ${t("delete")}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-diagram-project"></i> ${t("projHeadTitle")}</h2>
+            <p>${t("projHeadSub")}</p>
+          </div>
+          <button type="button" class="btn btn-navy" onclick="openProjectModal(null, null)">
+            <i class="fa-solid fa-plus"></i> ${t("projAddBtn")}
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <label style="font-size:13px; font-weight:700; color:var(--navy-eng);">${t("projFilterLabel")}</label>
+          <select onchange="selectedCategoryFilter=this.value; renderProjectsTab();">
+            <option value="all">${t("projFilterAll")} (${db.portfolio.length})</option>
+            ${catOptions}
+          </select>
+          <input type="text" placeholder="${t("projSearchPlaceholder")}" value="${projectSearchQuery}" oninput="projectSearchQuery=this.value; renderProjectsTab();" style="min-width:240px;">
+        </div>
+
+        <div class="items-list">
+          ${listHtml || `<p style="color:#64748B;">${t("projEmpty")}</p>`}
+        </div>
+      </section>
+    `;
+  }
+
+  let tempGalleryList = [];
+  let tempMetaRows = [];
+
+  function openProjectModal(catIdx = null, projIdx = null) {
+    if (db.portfolio.length === 0) {
+      alert(t("projNeedCat"));
+      return;
+    }
+
+    const isEdit = catIdx !== null && projIdx !== null;
+    const defaultCatIdx = isEdit ? catIdx : 0;
+    const item = isEdit ? db.portfolio[catIdx].items[projIdx] : {
+      id: "proj_" + Date.now(),
+      title: { en: "", ar: "" },
+      image: "images/projects/water/aleppo_consultancy_main.jpg",
+      gallery: [
+        "images/projects/water/aleppo_consultancy_01.jpg",
+        "images/projects/water/aleppo_consultancy_02.jpg"
+      ],
+      meta: {
+        en: { Client: "", Location: "" },
+        ar: { "العميل": "", "الموقع": "" }
+      },
+      content: { en: "<p></p>", ar: "<p></p>" }
+    };
+
+    tempGalleryList = [...(item.gallery || [])];
+
+    tempMetaRows = [];
+    const enKeys = Object.keys(item.meta?.en || {});
+    const arKeys = Object.keys(item.meta?.ar || {});
+    const maxLen = Math.max(enKeys.length, arKeys.length, 1);
+    for (let i = 0; i < maxLen; i++) {
+      const kEn = enKeys[i] || "";
+      const kAr = arKeys[i] || "";
+      tempMetaRows.push({
+        kAr: kAr,
+        vAr: kAr ? (item.meta.ar[kAr] || "") : "",
+        kEn: kEn,
+        vEn: kEn ? (item.meta.en[kEn] || "") : ""
+      });
+    }
+
+    const otherLang = adminLang === "ar" ? "en" : "ar";
+    const catSelectOptions = db.portfolio.map((c, idx) =>
+      `<option value="${idx}" ${idx === defaultCatIdx ? "selected" : ""}>${c.title[adminLang]} (${c.title[otherLang]})</option>`
+    ).join("");
+
+    const bodyHtml = `
+      <div class="form-grid-2">
+        <div class="field-group full">
+          <label>${t("projCatSelect")}</label>
+          <select id="projCatSelect">${catSelectOptions}</select>
+        </div>
+
+        <div class="field-group">
+          <label>عنوان المشروع (بالعربية) *</label>
+          <input type="text" id="projTitleAr" value="${item.title.ar}" placeholder="مثال: إعادة تأهيل محطة ضخ المياه...">
+        </div>
+        <div class="field-group">
+          <label>Project Title (English) *</label>
+          <input type="text" id="projTitleEn" class="ltr-input" value="${item.title.en}" placeholder="e.g. Rehabilitation of Water Pumping Station...">
+        </div>
+
+        <div class="field-group full">
+          <label>${t("projMainBanner")}</label>
+          <div class="img-input-row">
+            <input type="text" id="projMainImgInput" value="${item.image}" oninput="document.getElementById('projMainPreview').src=this.value">
+            <label class="file-upload-label">
+              <i class="fa-solid fa-upload"></i> ${t("projUploadMain")}
+              <input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'projMainImgInput', 'projMainPreview')">
+            </label>
+          </div>
+          <img id="projMainPreview" class="img-preview-thumb" src="${item.image}" onerror="this.src='[https://placehold.co/600x180/0F2447/FFFFFF?text=Main+Banner](https://placehold.co/600x180/0F2447/FFFFFF?text=Main+Banner)'">
+        </div>
+
+        <div class="field-group full">
+          <label>${t("projMetaLabel")}</label>
+          <div id="metaRowsContainer"></div>
+          <button type="button" class="btn btn-soft" style="width:fit-content; margin-top:4px;" onclick="addMetaRow()">
+            <i class="fa-solid fa-plus"></i> ${t("projAddMetaBtn")}
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label>تفاصيل المشروع (بالعربية - يدعم وسوم HTML مثل &lt;p&gt; و &lt;ul&gt;)</label>
+          <textarea id="projContentAr">${item.content.ar}</textarea>
+        </div>
+        <div class="field-group">
+          <label>Project Description (English - HTML supported)</label>
+          <textarea id="projContentEn" class="ltr-input">${item.content.en}</textarea>
+        </div>
+
+        <div class="field-group full">
+          <label><i class="fa-solid fa-images"></i> ${t("projGalleryLabel")}</label>
+          <div class="gallery-editor-box">
+            <div class="img-input-row">
+              <input type="text" id="newGalleryUrlInput" placeholder="${t("projGalleryPlaceholder")}">
+              <button type="button" class="btn btn-navy" onclick="addGalleryUrl()">
+                <i class="fa-solid fa-plus"></i> ${t("projAddUrlBtn")}
+              </button>
+              <label class="file-upload-label">
+                <i class="fa-solid fa-folder-open"></i> ${t("projUploadMulti")}
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="uploadMultipleGalleryFiles(event)">
+              </label>
+            </div>
+            <div class="gallery-items-list" id="galleryCardsContainer"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const footerHtml = `
+      <button type="button" class="btn btn-soft" onclick="closeModal()">${t("cancel")}</button>
+      <button type="button" class="btn btn-navy" onclick="saveProjectForm(${isEdit ? catIdx : 'null'}, ${isEdit ? projIdx : 'null'})">
+        <i class="fa-solid fa-floppy-disk"></i> ${t("projSaveBtn")}
+      </button>
+    `;
+
+    openModal(isEdit ? t("projModalEdit") : t("projModalAdd"), bodyHtml, footerHtml);
+    renderMetaRowsEditor();
+    renderGalleryCardsEditor();
+  }
+
+  function renderMetaRowsEditor() {
+    const container = document.getElementById("metaRowsContainer");
+    if (!container) return;
+    container.innerHTML = tempMetaRows.map((row, idx) => `
+      <div class="meta-pair-row">
+        <input type="text" placeholder="المفتاح بالعربي (مثلاً: العميل)" value="${row.kAr}" oninput="tempMetaRows[${idx}].kAr=this.value">
+        <input type="text" placeholder="القيمة بالعربي (مثلاً: اليونيسف)" value="${row.vAr}" oninput="tempMetaRows[${idx}].vAr=this.value">
+        <input type="text" class="ltr-input" placeholder="Key EN (e.g. Client)" value="${row.kEn}" oninput="tempMetaRows[${idx}].kEn=this.value">
+        <input type="text" class="ltr-input" placeholder="Value EN (e.g. UNICEF)" value="${row.vEn}" oninput="tempMetaRows[${idx}].vEn=this.value">
+        <button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="tempMetaRows.splice(${idx},1); renderMetaRowsEditor();">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function addMetaRow() {
+    tempMetaRows.push({ kAr: "", vAr: "", kEn: "", vEn: "" });
+    renderMetaRowsEditor();
+  }
+
+  function renderGalleryCardsEditor() {
+    const container = document.getElementById("galleryCardsContainer");
+    if (!container) return;
+    if (tempGalleryList.length === 0) {
+      container.innerHTML = `<p style="font-size:12.5px; color:#64748B;">${t("projGalleryEmpty")}</p>`;
+      return;
+    }
+    const prevArrow = adminLang === "ar" ? "fa-arrow-right" : "fa-arrow-left";
+    const nextArrow = adminLang === "ar" ? "fa-arrow-left" : "fa-arrow-right";
+
+    container.innerHTML = tempGalleryList.map((src, idx) => `
+      <div class="gallery-card-item">
+        <img src="${src}" onerror="this.src='[https://placehold.co/300x160/0F2447/FFFFFF?text=Photo+$](https://placehold.co/300x160/0F2447/FFFFFF?text=Photo+$){idx+1}'" alt="">
+        <input type="text" class="ltr-input" style="font-size:11.5px; padding:5px 8px; border:1px solid #CBD5E1; border-radius:3px;" value="${src.startsWith('data:') ? t('projUploadedBadge') : src}" ${src.startsWith('data:') ? 'readonly' : `oninput="tempGalleryList[${idx}]=this.value"`}>
+        <div style="display:flex; justify-content:space-between; gap:6px;">
+          <button type="button" class="btn btn-soft" style="padding:4px 8px; font-size:11px;" onclick="moveGalleryPhoto(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>
+            <i class="fa-solid ${prevArrow}"></i>
+          </button>
+          <button type="button" class="btn btn-soft" style="padding:4px 8px; font-size:11px;" onclick="moveGalleryPhoto(${idx}, 1)" ${idx === tempGalleryList.length - 1 ? 'disabled' : ''}>
+            <i class="fa-solid ${nextArrow}"></i>
+          </button>
+          <button type="button" class="btn btn-danger" style="padding:4px 10px; font-size:11px; flex:1; justify-content:center;" onclick="tempGalleryList.splice(${idx},1); renderGalleryCardsEditor();">
+            <i class="fa-solid fa-trash"></i> ${t("projRemovePhoto")}
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addGalleryUrl() {
+    const inp = document.getElementById("newGalleryUrlInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    tempGalleryList.push(val);
+    inp.value = "";
+    renderGalleryCardsEditor();
+  }
+
+  function moveGalleryPhoto(idx, dir) {
+    const newIdx = idx + dir;
+    if (newIdx < 0 || newIdx >= tempGalleryList.length) return;
+    const tmp = tempGalleryList[idx];
+    tempGalleryList[idx] = tempGalleryList[newIdx];
+    tempGalleryList[newIdx] = tmp;
+    renderGalleryCardsEditor();
+  }
+
+  function uploadMultipleGalleryFiles(event) {
+    const files = Array.from(event.target.files || []);
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        tempGalleryList.push(e.target.result);
+        renderGalleryCardsEditor();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function saveProjectForm(oldCatIdx, oldProjIdx) {
+    const targetCatIdx = parseInt(document.getElementById("projCatSelect").value, 10);
+    const titleAr = document.getElementById("projTitleAr").value.trim();
+    const titleEn = document.getElementById("projTitleEn").value.trim();
+    if (!titleAr || !titleEn) {
+      alert(t("projAlertReq"));
+      return;
+    }
+
+    const mainImg = document.getElementById("projMainImgInput").value.trim() || db.portfolio[targetCatIdx].heroImage;
+    let contentAr = document.getElementById("projContentAr").value.trim();
+    let contentEn = document.getElementById("projContentEn").value.trim();
+    if (contentAr && !contentAr.startsWith("<")) contentAr = `<p>${contentAr}</p>`;
+    if (contentEn && !contentEn.startsWith("<")) contentEn = `<p>${contentEn}</p>`;
+
+    const metaAr = {};
+    const metaEn = {};
+    tempMetaRows.forEach(r => {
+      if (r.kAr.trim() && r.vAr.trim()) metaAr[r.kAr.trim()] = r.vAr.trim();
+      if (r.kEn.trim() && r.vEn.trim()) metaEn[r.kEn.trim()] = r.vEn.trim();
+    });
+
+    const isEdit = oldCatIdx !== null && oldProjIdx !== null;
+    const projectObj = {
+      id: isEdit ? db.portfolio[oldCatIdx].items[oldProjIdx].id : ("proj_" + Date.now()),
+      title: { ar: titleAr, en: titleEn },
+      image: mainImg,
+      gallery: [...tempGalleryList],
+      meta: { ar: metaAr, en: metaEn },
+      content: { ar: contentAr || `<p>${titleAr}</p>`, en: contentEn || `<p>${titleEn}</p>` }
+    };
+
+    if (isEdit) {
+      if (oldCatIdx === targetCatIdx) {
+        db.portfolio[targetCatIdx].items[oldProjIdx] = projectObj;
+      } else {
+        db.portfolio[oldCatIdx].items.splice(oldProjIdx, 1);
+        db.portfolio[targetCatIdx].items.push(projectObj);
+      }
+    } else {
+      db.portfolio[targetCatIdx].items.push(projectObj);
+    }
+
+    closeModal();
+    persistAndRefresh(isEdit ? t("projUpdated") : t("projAdded"));
+  }
+
+  function deleteProject(catIdx, projIdx) {
+    const p = db.portfolio[catIdx].items[projIdx];
+    if (confirm(t("projDelConfirm")(p.title[adminLang]))) {
+      db.portfolio[catIdx].items.splice(projIdx, 1);
+      persistAndRefresh(t("projDeleted"));
+    }
+  }
+
+  /* =========================================================================
+3. تبويب الخدمات الأساسية (Core Services)
+     ========================================================================= */
+  function renderServicesTab() {
+    const main = document.getElementById("adminMainContent");
+    const srvs = db.coreServices.services;
+    const otherLang = adminLang === "ar" ? "en" : "ar";
+
+    const listHtml = srvs.map((srv, idx) => `
+      <div class="item-row-card">
+        <div class="item-row-info">
+          <img class="item-row-thumb" src="${srv.image}" onerror="this.src='[https://placehold.co/150x100/0F2447/FFFFFF?text=Service](https://placehold.co/150x100/0F2447/FFFFFF?text=Service)'" alt="">
+          <div class="item-row-text">
+            <h4><span style="color:#64748B;">[${srv.number}]</span> ${srv.title[adminLang]}</h4>
+            <p>${srv.title[otherLang]}</p>
+            <p>${srv.hasSubPage ? t("srvHasSubYes") : t("srvHasSubNo")}</p>
+          </div>
+        </div>
+        <div class="item-row-actions">
+          <button type="button" class="btn btn-soft" onclick="openServiceModal(${idx})">
+            <i class="fa-solid fa-pen"></i> ${t("srvEditBtn")}
+          </button>
+          <button type="button" class="btn btn-danger" onclick="deleteService(${idx})">
+            <i class="fa-solid fa-trash"></i> ${t("delete")}
+          </button>
+        </div>
+      </div>
+    `).join("");
+
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-compass-drafting"></i> ${t("srvHeadTitle")}</h2>
+            <p>${t("srvHeadSub")}</p>
+          </div>
+          <button type="button" class="btn btn-navy" onclick="openServiceModal(null)">
+            <i class="fa-solid fa-plus"></i> ${t("srvAddBtn")}
+          </button>
+        </div>
+        <div class="items-list">
+          ${listHtml}
+        </div>
+      </section>
+    `;
+  }
+
+  function openServiceModal(srvIdx = null) {
+    const isEdit = srvIdx !== null;
+    const nextNum = String(db.coreServices.services.length + 1).padStart(2, "0");
+    const srv = isEdit ? db.coreServices.services[srvIdx] : {
+      id: "core_" + Date.now(),
+      number: nextNum,
+      category: "design",
+      hasSubPage: true,
+      icon: "fa-compass-drafting",
+      title: { en: "", ar: "" },
+      image: "images/core/srv_03_arch_mep.jpg",
+      description: { en: "", ar: "" },
+      meta: { en: { Standards: "ISO / Eurocode" }, ar: { "المعايير": "ISO / Eurocode" } },
+      content: { en: "<p></p>", ar: "<p></p>" }
+    };
+
+    const bodyHtml = `
+      <div class="form-grid-3">
+        <div class="field-group">
+          <label>${t("srvNumLabel")}</label>
+          <input type="text" id="srvNum" class="ltr-input" value="${srv.number}">
+        </div>
+        <div class="field-group">
+          <label>${t("srvGroupLabel")}</label>
+          <select id="srvCat">
+            <option value="surveys" ${srv.category === "surveys" ? "selected" : ""}>${t("srvGroupSurveys")}</option>
+            <option value="design" ${srv.category !== "surveys" ? "selected" : ""}>${t("srvGroupDesign")}</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>${t("srvSubPageLabel")}</label>
+          <select id="srvHasSub">
+            <option value="true" ${srv.hasSubPage ? "selected" : ""}>${t("srvSubYesOpt")}</option>
+            <option value="false" ${!srv.hasSubPage ? "selected" : ""}>${t("srvSubNoOpt")}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>عنوان الخدمة (بالعربية) *</label>
+          <input type="text" id="srvTitleAr" value="${srv.title.ar}">
+        </div>
+        <div class="field-group">
+          <label>Service Title (English) *</label>
+          <input type="text" id="srvTitleEn" class="ltr-input" value="${srv.title.en}">
+        </div>
+        <div class="field-group">
+          <label>الوصف المختصر على البطاقة (عربي)</label>
+          <textarea id="srvDescAr">${srv.description.ar}</textarea>
+        </div>
+        <div class="field-group">
+          <label>Short Card Description (English)</label>
+          <textarea id="srvDescEn" class="ltr-input">${srv.description.en}</textarea>
+        </div>
+        <div class="field-group full">
+          <label>${t("srvImgLabel")}</label>
+          <div class="img-input-row">
+            <input type="text" id="srvImgInput" value="${srv.image}" oninput="document.getElementById('srvImgPreview').src=this.value">
+            <label class="file-upload-label">
+              <i class="fa-solid fa-upload"></i> ${t("uploadImg")}
+              <input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'srvImgInput', 'srvImgPreview')">
+            </label>
+          </div>
+          <img id="srvImgPreview" class="img-preview-thumb" src="${srv.image}">
+        </div>
+        <div class="field-group">
+          <label>المحتوى التفصيلي للصفحة المستقلة (عربي - HTML)</label>
+          <textarea id="srvContentAr">${srv.content.ar}</textarea>
+        </div>
+        <div class="field-group">
+          <label>Detailed Page Content (English - HTML)</label>
+          <textarea id="srvContentEn" class="ltr-input">${srv.content.en}</textarea>
+        </div>
+      </div>
+    `;
+
+    const footerHtml = `
+      <button type="button" class="btn btn-soft" onclick="closeModal()">${t("cancel")}</button>
+      <button type="button" class="btn btn-navy" onclick="saveServiceForm(${isEdit ? srvIdx : 'null'})">
+        <i class="fa-solid fa-floppy-disk"></i> ${t("srvSaveBtn")}
+      </button>
+    `;
+
+    openModal(isEdit ? t("srvModalEdit") : t("srvModalAdd"), bodyHtml, footerHtml);
+  }
+
+  function saveServiceForm(srvIdx) {
+    const titleAr = document.getElementById("srvTitleAr").value.trim();
+    const titleEn = document.getElementById("srvTitleEn").value.trim();
+    if (!titleAr || !titleEn) {
+      alert(t("srvAlertReq"));
+      return;
+    }
+
+    const descAr = document.getElementById("srvDescAr").value.trim();
+    const descEn = document.getElementById("srvDescEn").value.trim();
+    let contentAr = document.getElementById("srvContentAr").value.trim() || `<p>${descAr}</p>`;
+    let contentEn = document.getElementById("srvContentEn").value.trim() || `<p>${descEn}</p>`;
+    if (!contentAr.startsWith("<")) contentAr = `<p>${contentAr}</p>`;
+    if (!contentEn.startsWith("<")) contentEn = `<p>${contentEn}</p>`;
+
+    const obj = {
+      id: srvIdx !== null ? db.coreServices.services[srvIdx].id : ("core_" + Date.now()),
+      number: document.getElementById("srvNum").value.trim() || "06",
+      category: document.getElementById("srvCat").value,
+      hasSubPage: document.getElementById("srvHasSub").value === "true",
+      icon: srvIdx !== null ? db.coreServices.services[srvIdx].icon : "fa-compass-drafting",
+      title: { ar: titleAr, en: titleEn },
+      image: document.getElementById("srvImgInput").value.trim() || "images/core/srv_03_arch_mep.jpg",
+      description: { ar: descAr, en: descEn },
+      meta: srvIdx !== null ? db.coreServices.services[srvIdx].meta : { en: { Standard: "International" }, ar: { "المعايير": "دولي معتمد" } },
+      content: { ar: contentAr, en: contentEn }
+    };
+
+    if (srvIdx !== null) db.coreServices.services[srvIdx] = obj;
+    else db.coreServices.services.push(obj);
+
+    closeModal();
+    persistAndRefresh(t("srvSaved"));
+  }
+
+  function deleteService(idx) {
+    if (confirm(t("srvDelConfirm")(db.coreServices.services[idx].title[adminLang]))) {
+      db.coreServices.services.splice(idx, 1);
+      persistAndRefresh(t("srvDeleted"));
+    }
+  }
+
+  /* =========================================================================
+4. تبويب الخبراء (Experts)
+     ========================================================================= */
+  function renderExpertsTab() {
+    const main = document.getElementById("adminMainContent");
+    const otherLang = adminLang === "ar" ? "en" : "ar";
+
+    const listHtml = db.experts.map((exp, idx) => `
+      <div class="item-row-card">
+        <div class="item-row-info">
+          <img class="item-row-thumb" style="object-position:top;" src="${exp.photo}" onerror="this.src='[https://placehold.co/100x120/0F2447/FFFFFF?text=Expert](https://placehold.co/100x120/0F2447/FFFFFF?text=Expert)'" alt="">
+          <div class="item-row-text">
+            <h4>${exp.name[adminLang]} | <span style="color:#64748B;">${exp.name[otherLang]}</span></h4>
+            <p>${exp.role[adminLang]}</p>
+            <p style="font-size:12px;">${exp.email}</p>
+          </div>
+        </div>
+        <div class="item-row-actions">
+          <button type="button" class="btn btn-soft" onclick="openExpertModal(${idx})">
+            <i class="fa-solid fa-pen"></i> ${t("expEditBtn")}
+          </button>
+          <button type="button" class="btn btn-danger" onclick="deleteExpert(${idx})">
+            <i class="fa-solid fa-trash"></i> ${t("delete")}
+          </button>
+        </div>
+      </div>
+    `).join("");
+
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-user-tie"></i> ${t("expHeadTitle")}</h2>
+            <p>${t("expHeadSub")}</p>
+          </div>
+          <button type="button" class="btn btn-navy" onclick="openExpertModal(null)">
+            <i class="fa-solid fa-plus"></i> ${t("expAddBtn")}
+          </button>
+        </div>
+        <div class="items-list">${listHtml}</div>
+      </section>
+    `;
+  }
+
+  function openExpertModal(expIdx = null) {
+    const isEdit = expIdx !== null;
+    const exp = isEdit ? db.experts[expIdx] : {
+      id: "exp_" + Date.now(),
+      name: { ar: "", en: "" },
+      role: { ar: "", en: "" },
+      email: "info@pec-engineering.com",
+      location: { ar: "حلب، سوريا", en: "Aleppo, Syria" },
+      photo: "images/experts/expert_nabil_ades.jpg",
+      bio: { ar: [""], en: [""] }
+    };
+
+    const bodyHtml = `
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label>الاسم واللقب العلمي (بالعربية) *</label>
+          <input type="text" id="expNameAr" value="${exp.name.ar}" placeholder="مثال: د. م. سامر العلي">
+        </div>
+        <div class="field-group">
+          <label>Name & Title (English) *</label>
+          <input type="text" id="expNameEn" class="ltr-input" value="${exp.name.en}" placeholder="e.g. Dr.-Eng. Samer Al-Ali">
+        </div>
+        <div class="field-group">
+          <label>المسمى الوظيفي والتخصص (عربي)</label>
+          <input type="text" id="expRoleAr" value="${exp.role.ar}">
+        </div>
+        <div class="field-group">
+          <label>Role & Specialty (English)</label>
+          <input type="text" id="expRoleEn" class="ltr-input" value="${exp.role.en}">
+        </div>
+        <div class="field-group">
+          <label>${t("expEmailLabel")}</label>
+          <input type="email" id="expEmail" class="ltr-input" value="${exp.email}">
+        </div>
+        <div class="field-group">
+          <label>${t("expPhotoLabel")}</label>
+          <div class="img-input-row">
+            <input type="text" id="expPhotoInput" value="${exp.photo}">
+            <label class="file-upload-label">
+              <i class="fa-solid fa-upload"></i> ${t("expUploadPhoto")}
+              <input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'expPhotoInput')">
+            </label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>السيرة الذاتية (بالعربية - كل فقرة في سطر مستقل)</label>
+          <textarea id="expBioAr" style="min-height:140px;">${(exp.bio.ar || []).join("\n\n")}</textarea>
+        </div>
+        <div class="field-group">
+          <label>Biography (English - separate paragraphs by new line)</label>
+          <textarea id="expBioEn" class="ltr-input" style="min-height:140px;">${(exp.bio.en || []).join("\n\n")}</textarea>
+        </div>
+      </div>
+    `;
+
+    const footerHtml = `
+      <button type="button" class="btn btn-soft" onclick="closeModal()">${t("cancel")}</button>
+      <button type="button" class="btn btn-navy" onclick="saveExpertForm(${isEdit ? expIdx : 'null'})">
+        <i class="fa-solid fa-floppy-disk"></i> ${t("expSaveBtn")}
+      </button>
+    `;
+
+    openModal(isEdit ? t("expModalEdit") : t("expModalAdd"), bodyHtml, footerHtml);
+  }
+
+  function saveExpertForm(expIdx) {
+    const nameAr = document.getElementById("expNameAr").value.trim();
+    const nameEn = document.getElementById("expNameEn").value.trim();
+    if (!nameAr || !nameEn) {
+      alert(t("expAlertReq"));
+      return;
+    }
+
+    const bioAr = document.getElementById("expBioAr").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const bioEn = document.getElementById("expBioEn").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+
+    const obj = {
+      id: expIdx !== null ? db.experts[expIdx].id : ("exp_" + Date.now()),
+      name: { ar: nameAr, en: nameEn },
+      role: {
+        ar: document.getElementById("expRoleAr").value.trim(),
+        en: document.getElementById("expRoleEn").value.trim()
+      },
+      email: document.getElementById("expEmail").value.trim() || "info@pec-engineering.com",
+      location: { ar: "حلب، سوريا", en: "Aleppo, Syria" },
+      photo: document.getElementById("expPhotoInput").value.trim() || "images/experts/expert_nabil_ades.jpg",
+      bio: { ar: bioAr, en: bioEn }
+    };
+
+    if (expIdx !== null) db.experts[expIdx] = obj;
+    else db.experts.push(obj);
+
+    closeModal();
+    persistAndRefresh(t("expSaved"));
+  }
+
+  function deleteExpert(idx) {
+    if (confirm(t("expDelConfirm")(db.experts[idx].name[adminLang]))) {
+      db.experts.splice(idx, 1);
+      persistAndRefresh(t("expDeleted"));
+    }
+  }
+
+  /* =========================================================================
+5. تبويب صور الواجهة العامة والترحيب (General Images)
+     ========================================================================= */
+  function renderGeneralImagesTab() {
+    const main = document.getElementById("adminMainContent");
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-images"></i> ${t("genHeadTitle")}</h2>
+            <p>${t("genHeadSub")}</p>
+          </div>
+          <button type="button" class="btn btn-navy" onclick="saveGeneralImages()">
+            <i class="fa-solid fa-floppy-disk"></i> ${t("genSaveBtn")}
+          </button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label>${t("genSlide1")}</label>
+            <div class="img-input-row">
+              <input type="text" id="imgSlide1" value="${db.welcomeSlides[0]?.leftImg || ''}">
+              <label class="file-upload-label"><i class="fa-solid fa-upload"></i> ${t("genUpload")}<input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'imgSlide1')"></label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>${t("genSlide2")}</label>
+            <div class="img-input-row">
+              <input type="text" id="imgSlide2" value="${db.welcomeSlides[1]?.leftImg || ''}">
+              <label class="file-upload-label"><i class="fa-solid fa-upload"></i> ${t("genUpload")}<input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'imgSlide2')"></label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>${t("genCorp")}</label>
+            <div class="img-input-row">
+              <input type="text" id="imgCorpProfile" value="${db.siteImages.home.corporate_profile_card}">
+              <label class="file-upload-label"><i class="fa-solid fa-upload"></i> ${t("genUpload")}<input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'imgCorpProfile')"></label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>${t("genCoreHero")}</label>
+            <div class="img-input-row">
+              <input type="text" id="imgCoreHero" value="${db.coreServices.heroImage}">
+              <label class="file-upload-label"><i class="fa-solid fa-upload"></i> ${t("genUpload")}<input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'imgCoreHero')"></label>
+            </div>
+          </div>
+
+          <div class="field-group full">
+            <label>${t("genContact")}</label>
+            <div class="img-input-row">
+              <input type="text" id="imgContactCover" value="${db.siteImages.contact.cover_banner}">
+              <label class="file-upload-label"><i class="fa-solid fa-upload"></i> ${t("genUpload")}<input type="file" accept="image/*" style="display:none;" onchange="handleImageFileUpload(event, 'imgContactCover')"></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function saveGeneralImages() {
+    const s1 = document.getElementById("imgSlide1").value.trim();
+    const s2 = document.getElementById("imgSlide2").value.trim();
+    const corp = document.getElementById("imgCorpProfile").value.trim();
+    const coreH = document.getElementById("imgCoreHero").value.trim();
+    const contactC = document.getElementById("imgContactCover").value.trim();
+
+    if (db.welcomeSlides[0]) db.welcomeSlides[0].leftImg = s1;
+    if (db.welcomeSlides[1]) db.welcomeSlides[1].leftImg = s2;
+    db.siteImages.home.welcome_slide_1_left = s1;
+    db.siteImages.home.welcome_slide_2_left = s2;
+    db.siteImages.home.corporate_profile_card = corp;
+    db.coreServices.heroImage = coreH;
+    db.siteImages.core_services.page_hero_banner = coreH;
+    db.siteImages.contact.cover_banner = contactC;
+
+    persistAndRefresh(t("genSaved"));
+  }
+
+  /* =========================================================================
+6. تبويب تصدير ملف البيانات للنشر الدائم على الاستضافة (Publish JS)
+     ========================================================================= */
+  function renderPublishTab() {
+    const main = document.getElementById("adminMainContent");
+    const generatedCode = generateSharedDataFileContent();
+
+    main.innerHTML = `
+      <section class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2><i class="fa-solid fa-code"></i> ${t("pubHeadTitle")}</h2>
+            <p>${t("pubHeadSub")}</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-soft" onclick="copyGeneratedCode()">
+              <i class="fa-regular fa-copy"></i> ${t("pubCopyBtn")}
+            </button>
+            <button type="button" class="btn btn-navy" onclick="downloadSharedDataJs()">
+              <i class="fa-solid fa-file-code"></i> ${t("pubDownloadBtn")}
+            </button>
+          </div>
+        </div>
+        <textarea id="generatedJsTextarea" class="code-export-box" readonly>${generatedCode}</textarea>
+      </section>
+    `;
+  }
+
+  function generateSharedDataFileContent() {
+    return `const PEC_STORAGE_KEY = "PEC_ENGINEERING_PORTAL_DATA_V1";\n\nconst DEFAULT_PEC_DATA = ${JSON.stringify(db, null, 2)};\n\nfunction getPecData() {\n  try {\n    const raw = localStorage.getItem(PEC_STORAGE_KEY);\n    if (!raw) {\n      const cloned = JSON.parse(JSON.stringify(DEFAULT_PEC_DATA));\n      localStorage.setItem(PEC_STORAGE_KEY, JSON.stringify(cloned));\n      return cloned;\n    }\n    return JSON.parse(raw);\n  } catch (e) {\n    return JSON.parse(JSON.stringify(DEFAULT_PEC_DATA));\n  }\n}\n\nfunction savePecData(data) {\n  try {\n    localStorage.setItem(PEC_STORAGE_KEY, JSON.stringify(data));\n    return true;\n  } catch (e) {\n    alert("Error saving to browser storage.");\n    return false;\n  }\n}\n\nfunction resetPecData() {\n  const cloned = JSON.parse(JSON.stringify(DEFAULT_PEC_DATA));\n  savePecData(cloned);\n  return cloned;\n}\n`;
+  }
+
+  function copyGeneratedCode() {
+    const ta = document.getElementById("generatedJsTextarea");
+    ta.select();
+    navigator.clipboard.writeText(ta.value);
+    showToast(t("pubCopied"));
+  }
+
+  function downloadSharedDataJs() {
+    const content = generateSharedDataFileContent();
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "shared-data.js";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(t("pubDownloaded"));
+  }
+
+  function confirmResetData() {
+    if (confirm(t("resetConfirm"))) {
+      db = resetPecData();
+      updateSidebarCounters();
+      renderCurrentTab();
+      showToast(t("resetDone"));
+    }
+  }
+
+  // الاستماع لتغيير اللغة من تبويب آخر (index.html) في الوقت الفعلي
+  window.addEventListener("storage", (e) => {
+    if (e.key === "PEC_PORTAL_LANG" && (e.newValue === "ar" || e.newValue === "en")) {
+      adminLang = e.newValue;
+      applyAdminLanguageUI();
+      renderCurrentTab();
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyAdminLanguageUI();
+    updateSidebarCounters();
+    renderCurrentTab();
+  });
+</script>
+</body>
+</html>

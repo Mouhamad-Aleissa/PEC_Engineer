@@ -1,0 +1,3531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEC Engineering Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root {
+    --navy-eng: #0F2447;         /* الكحلي الهندسي الأساسي */
+    --navy-dark-panel: #111F38;  /* كحلي داكن للوحة الترحيب */
+    --navy-hover: #1B3B70;       /* كحلي تفاعلي */
+    --navy-sub-active: #183666;  /* درجة كحلية للتمييز داخل الكتلة الفرعية */
+    --silver-metal: #C0C8D2;     /* الفضي المعدني الموحد للنصوص الداخلية والعلامة */
+    --silver-bright: #E2E8F0;    /* فضي فاتح عالي التباين */
+    --silver-border: #D5DCE4;    /* فضي ناعم للإطارات */
+    --silver-light: #E6EBF1;     /* فضي فاتح للفواصل */
+    --subtab-uniform: #F1F4F8;   /* لون التبويبات الموحد في الحالة العادية */
+    --gray-surface: #F8FAFC;     /* سطح البطاقات الداخلية */
+    --bg-page: #F3F5F8;          /* خلفية الصفحة الهادئة */
+    --text-main: #2D3748;
+    --text-muted: #5A6779;
+    --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Noto Sans', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scrollbar-width: thin;
+    scrollbar-color: var(--navy-eng) var(--silver-light);
+    }
+
+    *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+    }
+
+    *::-webkit-scrollbar-track {
+    background: var(--silver-light);
+    }
+
+    *::-webkit-scrollbar-thumb {
+    background-color: var(--navy-eng);
+    border-radius: 4px;
+    border: 2px solid var(--silver-light);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--navy-hover);
+    border-color: var(--silver-metal);
+    }
+
+    html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    }
+
+    body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    }
+
+    /* ---------------- Keyframes الحركات الهندسية الخفيفة ---------------- */
+    @keyframes viewFadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes imageSettle {
+    from { transform: scale(1.03); }
+    to { transform: scale(1); }
+    }
+
+    @keyframes drawTimelineLine {
+    from { transform: translateY(-50%) scaleX(0); }
+    to { transform: translateY(-50%) scaleX(1); }
+    }
+
+    @keyframes nodePop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+    }
+
+    .reveal-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s var(--ease-architectural),
+                transform 0.55s var(--ease-architectural),
+                border-color 0.25s ease,
+                background-color 0.25s ease,
+                box-shadow 0.25s ease;
+    transition-delay: var(--stagger-delay, 0ms);
+    }
+
+    .reveal-item.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+    .silver-word { color: #9F9F9F !important; }
+    .Kohli-word { color: var(--navy-eng) !important; }
+
+    /* ---------------- أعلى الصفحة (Header & Unified Tabs) ---------------- */
+    header.main-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--silver-metal);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(15, 36, 71, 0.05);
+    width: 100%;
+    }
+
+    .header-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    }
+
+    .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .logo-badge:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    }
+
+    .logo-emblem {
+    width: 44px;
+    height: 44px;
+    background: var(--navy-eng);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver-metal);
+    border-bottom: 3px solid var(--silver-metal);
+    }
+
+    .logo-emblem strong {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    color: var(--silver-metal);
+    }
+
+    .logo-emblem span {
+    font-size: 6.5px;
+    letter-spacing: 0.7px;
+    color: var(--silver-metal);
+    margin-top: 2px;
+    }
+
+    .logo-text-group { display: flex; flex-direction: column; }
+    .logo-text-group strong {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--silver-metal);
+    letter-spacing: 0.4px;
+    line-height: 1.1;
+    }
+    .logo-text-group small {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    }
+
+    .header-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
+
+    .top-menu {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    align-items: stretch;
+    }
+
+    .top-menu > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    }
+
+    .top-menu > li:not(:last-child)::after {
+    content: "";
+    width: 1px;
+    height: 18px;
+    background-color: var(--silver-border);
+    margin-left: 4px;
+    }
+
+    .top-menu > li > a {
+    text-decoration: none;
+    color: #718096;
+    border: none;
+    border-bottom: 3px solid var(--silver-light);
+    outline: none;
+    font-size: 13px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-menu > li > a:hover,
+    .top-menu > li > a.active-nav {
+    font-weight: 700;
+    color: var(--navy-eng);
+    background-color: var(--gray-surface);
+    border-bottom: 3px solid var(--navy-eng);
+    }
+
+    .admin-portal-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 13px;
+    background: var(--subtab-uniform);
+    color: var(--navy-eng);
+    border: 1px solid var(--silver-border);
+    border-bottom: 2px solid var(--navy-eng);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    }
+    .admin-portal-link:hover {
+    background: var(--navy-eng);
+    color: #ffffff;
+    border-color: var(--navy-eng);
+    }
+
+    /* ---------------- مبدل اللغات بأعلام بارزة ---------------- */
+    .lang-flag-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    flex-shrink: 0;
+    }
+
+    .lang-flag-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 8px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    outline: none;
+    background: transparent;
+    color: var(--navy-eng);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: none;
+    transition: all 0.22s var(--ease-architectural);
+    }
+
+    .lang-flag-svg {
+    width: 22px;
+    height: 15px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: block;
+    opacity: 0.45;
+    filter: blur(0.6px) grayscale(45%);
+    transition: opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+    }
+
+    .lang-flag-btn:hover .lang-flag-svg,
+    .lang-flag-btn.is-active .lang-flag-svg {
+    opacity: 1;
+    filter: none;
+    transform: scale(1.06);
+    }
+
+    .lang-flag-btn.is-active {
+    border-bottom: 2px solid var(--navy-eng);
+    }
+
+    .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 295px;
+    max-width: 365px;
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-top: 3px solid var(--navy-eng);
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(15, 36, 71, 0.14);
+    list-style: none;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.22s var(--ease-architectural),
+                transform 0.22s var(--ease-architectural),
+                visibility 0.22s;
+    z-index: 200;
+    }
+
+    .top-menu > li:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    }
+
+    .nav-dropdown li {
+    border-bottom: 1.5px solid var(--silver-border);
+    padding: 4px 0;
+    }
+
+    .nav-dropdown li:last-child {
+    border-bottom: none;
+    }
+
+    .nav-dropdown li a {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #5A6779;
+    text-decoration: none;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .nav-dropdown li a .drop-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    background: var(--subtab-uniform);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-dropdown li a:hover,
+    .nav-dropdown li a.active-drop {
+    color: var(--navy-eng);
+    background-color: var(--gray-surface);
+    padding-left: 16px;
+    font-weight: 700;
+    }
+
+    .nav-dropdown li a:hover .drop-num,
+    .nav-dropdown li a.active-drop .drop-num {
+    background-color: var(--navy-eng);
+    color: #ffffff;
+    }
+
+    /* ---------------- الحاوية الرئيسية وأوضاع العرض ---------------- */
+    .portal-wrapper {
+    max-width: 1320px;
+    width: 100%;
+    margin: 22px auto 60px auto;
+    padding: 0 24px;
+    flex: 1;
+    overflow-x: hidden;
+    }
+
+    .home-view,
+    .detail-view,
+    .core-services-view,
+    .experts-page-view,
+    .contact-page-view {
+    display: none;
+    }
+
+    .portal-wrapper[data-view="home"] .home-view {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: viewFadeSlide 0.4s var(--ease-architectural);
+    }
+    .portal-wrapper[data-view="detail"] .detail-view {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: viewFadeSlide 0.4s var(--ease-architectural);
+    }
+    .portal-wrapper[data-view="core"] .core-services-view {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: viewFadeSlide 0.4s var(--ease-architectural);
+    }
+    .portal-wrapper[data-view="experts"] .experts-page-view {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    animation: viewFadeSlide 0.4s var(--ease-architectural);
+    }
+    .portal-wrapper[data-view="contact"] .contact-page-view {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    animation: viewFadeSlide 0.4s var(--ease-architectural);
+    }
+
+    .content-animate-in { animation: viewFadeSlide 0.35s var(--ease-architectural); }
+
+    /* ---------------- الوضع 1: الرئيسية المتكاملة (Home Hero) ---------------- */
+    .hero-slider-wrap {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 6px 20px rgba(15, 36, 71, 0.12);
+    }
+
+    .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: opacity 0.3s ease-in-out, transform 0.7s var(--ease-architectural);
+    animation: imageSettle 1s var(--ease-architectural);
+    }
+
+    .hero-img.is-fading { opacity: 0.45; transform: scale(1.015); }
+
+    .hero-sidebar-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 44px;
+    width: 285px;
+    background: rgba(255, 255, 255, 0.97);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 16px 14px;
+    box-shadow: 0 4px 18px rgba(15, 36, 71, 0.14);
+    overflow-y: auto;
+    }
+
+    .hero-sidebar-overlay ul {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    }
+
+    .hero-sidebar-overlay li {
+    border-bottom: 1.5px solid var(--silver-border);
+    padding: 4px 0;
+    }
+
+    .hero-sidebar-overlay li:last-child {
+    border-bottom: none;
+    }
+
+    .hero-sidebar-overlay a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    background-color: var(--subtab-uniform);
+    color: var(--navy-eng);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    border-radius: 3px;
+    border-bottom: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s var(--ease-architectural), border-color 0.2s ease;
+    cursor: pointer;
+    }
+
+    .hero-sidebar-overlay a:hover,
+    .hero-sidebar-overlay a.active-hover {
+    background: var(--navy-eng);
+    color: #ffffff;
+    border-bottom: 2px solid var(--silver-metal);
+    padding-left: 18px;
+    font-weight: 700;
+    }
+
+    .hero-bottom-caption {
+    position: absolute;
+    bottom: 0;
+    left: 352px;
+    right: 44px;
+    background: rgba(15, 36, 71, 0.92);
+    border-top: 2px solid var(--silver-metal);
+    color: #ffffff;
+    padding: 18px 26px;
+    z-index: 5;
+    transition: background-color 0.3s ease;
+    }
+
+    .caption-eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+    font-weight: 600;
+    }
+
+    .caption-title { font-size: 19px; font-weight: 700; line-height: 1.3; }
+
+    /* السيكشن المدمج في صفحة Home */
+    .welcome-split-box {
+    display: grid;
+    grid-template-columns: 37% 63%;
+    border: 1px solid var(--silver-metal);
+    border-radius: 2px;
+    overflow: hidden;
+    min-height: 360px;
+    margin-bottom: 26px;
+    box-shadow: 0 6px 20px rgba(15, 36, 71, 0.08);
+    }
+
+    .welcome-left-visual {
+    position: relative;
+    background: var(--navy-eng);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    }
+
+    .welcome-left-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 0.3s ease, transform 0.6s var(--ease-architectural);
+    }
+
+    .welcome-split-box:hover .welcome-left-visual img { transform: scale(1.03); }
+
+    .welcome-left-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: rgba(15, 36, 71, 0.87);
+    border-top: 2px solid var(--silver-metal);
+    border-bottom: 2px solid var(--silver-metal);
+    padding: 26px 26px;
+    color: #ffffff;
+    transition: opacity 0.25s ease;
+    }
+
+    .welcome-left-overlay h3 {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    }
+
+    .welcome-left-overlay p { font-size: 13.5px; line-height: 1.72; color: #e2e8f0; }
+
+    .welcome-right-panel {
+    background-color: var(--navy-dark-panel);
+    background-image:
+        radial-gradient(rgba(192, 200, 210, 0.09) 1px, transparent 1px),
+        radial-gradient(rgba(192, 200, 210, 0.06) 1px, var(--navy-dark-panel) 1px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    padding: 34px 40px 26px 40px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    }
+
+    .welcome-right-content { transition: opacity 0.25s ease; }
+
+    .welcome-two-tone-title {
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--silver-metal);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(192, 200, 210, 0.25);
+    }
+
+    .welcome-two-tone-title span.white-lead { color: #ffffff; }
+    .welcome-right-content p { font-size: 14px; line-height: 1.78; color: #d8e0ea; margin-bottom: 14px; }
+    .welcome-right-content p:last-child { margin-bottom: 0; }
+
+    .welcome-dots-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding-top: 18px;
+    }
+
+    .welcome-dot-btn {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(192, 200, 210, 0.35);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .welcome-dot-btn.is-active { background: var(--silver-metal); transform: scale(1.2); }
+
+    .showcase-bottom-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+    }
+
+    .presentation-media-card {
+    position: relative;
+    height: 195px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--silver-metal);
+    background: var(--navy-eng);
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(15, 36, 71, 0.08);
+    }
+
+    .presentation-media-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.55s var(--ease-architectural);
+    }
+
+    .presentation-media-card:hover img { transform: scale(1.04); }
+
+    .presentation-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(15, 36, 71, 0.92) 0%, rgba(15, 36, 71, 0.65) 75%, transparent 100%);
+    padding: 14px 18px 22px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    color: #ffffff;
+    }
+
+    .presentation-top-bar strong { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .presentation-top-bar span { font-size: 11.5px; color: var(--silver-metal); white-space: nowrap; margin-top: 2px; }
+
+    .newsletter-side-box { padding: 8px 6px; }
+    .newsletter-side-box h3 { font-size: 20px; font-weight: 700; color: var(--navy-eng); margin-bottom: 6px; }
+    .newsletter-side-box p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .newsletter-form-row { display: flex; gap: 8px; max-width: 440px; }
+    .newsletter-form-row input {
+    flex: 1;
+    padding: 10px 13px;
+    border: 1px solid var(--silver-metal);
+    border-radius: 2px;
+    font-size: 13.5px;
+    background: var(--gray-surface);
+    color: var(--text-main);
+    }
+    .newsletter-form-row input:focus { outline: none; background: #ffffff; border-color: var(--navy-eng); }
+    .newsletter-form-row button {
+    padding: 10px 20px;
+    background: var(--navy-eng);
+    color: var(--silver-metal);
+    border: none;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .newsletter-form-row button:hover { background: var(--navy-hover); color: #ffffff; }
+
+    .newsletter-msg { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #15803d; display: none; }
+    .newsletter-msg.is-shown { display: block; }
+
+    /* ---------------- الوضع 2: الفرعية بنفس أسلوب الرئيسية وكتلة فرعية متصلة ---------------- */
+    .detail-banner-shell {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--navy-eng);
+    box-shadow: 0 6px 20px rgba(15, 36, 71, 0.12);
+    display: flex;
+    align-items: stretch;
+    }
+
+    .detail-banner-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: opacity 0.3s ease-in-out, transform 0.7s var(--ease-architectural);
+    animation: imageSettle 1s var(--ease-architectural);
+    }
+
+    .detail-banner-bg-img.is-fading { opacity: 0.45; transform: scale(1.015); }
+
+    aside.sidebar-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 285px;
+    height: 100%;
+    margin-left: 44px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 4px 18px rgba(15, 36, 71, 0.14);
+    overflow-y: auto;
+    }
+
+    .detail-banner-right {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 44px 0 24px;
+    }
+
+    .detail-hero-caption {
+    background: rgba(15, 36, 71, 0.92);
+    border-top: 2px solid var(--silver-metal);
+    color: #ffffff;
+    padding: 18px 26px;
+    }
+
+    .accordion-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    }
+
+    .accordion-item {
+    border-radius: 0;
+    overflow: hidden;
+    background: transparent;
+    border-bottom: 1.5px solid var(--silver-border);
+    padding: 4px 0;
+    }
+
+    .accordion-item:last-child {
+    border-bottom: none;
+    }
+
+    .accordion-header {
+    background-color: var(--subtab-uniform);
+    color: var(--navy-eng);
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 14px;
+    line-height: 1.35;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+    border-bottom: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .accordion-header::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 10px;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+    }
+
+    .accordion-item.open .accordion-header::after {
+    transform: rotate(180deg);
+    }
+
+    .accordion-header:hover {
+    background-color: var(--navy-eng);
+    color: #ffffff;
+    border-bottom: 2px solid var(--silver-metal);
+    font-weight: 700;
+    }
+
+    .accordion-item.open .accordion-header,
+    .accordion-item.active-cat .accordion-header {
+    background-color: var(--navy-eng);
+    color: #ffffff;
+    border-bottom: 2px solid var(--silver-metal);
+    font-weight: 700;
+    }
+
+    .accordion-body {
+    display: none;
+    background-color: #8E99A8;
+    flex-direction: column;
+    padding: 4px 0;
+    margin-top: 4px;
+    border-radius: 3px;
+    animation: viewFadeSlide 0.22s var(--ease-architectural);
+    }
+
+    .accordion-item.open .accordion-body { display: flex; }
+
+    .sub-item-link {
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 10px 16px 10px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    line-height: 1.4;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+    }
+
+    .sub-item-link:last-child { border-bottom: none; }
+    .sub-item-link:hover {
+    color: var(--navy-eng);
+    padding-left: 24px;
+    }
+    .sub-item-link.active-item {
+    color: var(--navy-eng);
+    font-weight: 700;
+    padding-left: 24px;
+    }
+
+    main.right-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    }
+
+    .content-card {
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 28px 32px;
+    border: 1px solid var(--silver-light);
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.04);
+    }
+
+    .content-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    gap: 16px;
+    }
+
+    .content-header-row.is-compact { justify-content: flex-end; margin-bottom: 8px; }
+
+    .section-eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #718096;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    }
+
+    .section-main-title { font-size: 24px; font-weight: 700; color: var(--navy-eng); line-height: 1.3; }
+
+    .article-body { font-size: 15px; line-height: 1.78; color: #4a5568; }
+    .article-body p { margin-bottom: 14px; }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-body h3 { font-size: 17px; font-weight: 700; color: var(--navy-eng); margin: 20px 0 10px 0; }
+    .article-body ul { list-style: none; margin: 10px 0 16px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .article-body li { line-height: 1.65; padding-left: 12px; border-left: 2px solid var(--silver-metal); }
+
+    .meta-box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--navy-eng);
+    padding: 12px 18px;
+    margin: 18px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13.5px;
+    }
+
+    .meta-box strong { color: var(--navy-eng); }
+
+    .project-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--silver-light);
+    }
+
+    .project-gallery-item {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--silver-border);
+    background: var(--gray-surface);
+    box-shadow: 0 3px 10px rgba(15, 36, 71, 0.06);
+    }
+
+    .project-gallery-item img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s var(--ease-architectural);
+    }
+
+    .project-gallery-item:hover img { transform: scale(1.03); }
+
+    .print-btn {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: none;
+    background: var(--subtab-uniform);
+    color: var(--navy-eng);
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .print-btn:hover { background: var(--navy-eng); color: var(--silver-metal); transform: translateY(-1px); }
+
+    /* =====================================================================
+    صفحة Core Services المستقلة
+    ===================================================================== */
+    .core-hero-banner {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--navy-eng);
+    border-bottom: 3px solid var(--silver-metal);
+    box-shadow: 0 4px 14px rgba(15, 36, 71, 0.08);
+    }
+
+    .core-hero-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 36, 71, 0.9);
+    color: #ffffff;
+    padding: 16px 26px;
+    }
+
+    .core-toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--silver-light);
+    }
+
+    .core-intro-lead { font-size: 15px; color: #4a5568; line-height: 1.75; max-width: 740px; }
+
+    .core-all-wrapper { display: flex; flex-direction: column; gap: 24px; }
+    .core-row-two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .core-row-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .core-service-card {
+    background: #ffffff;
+    border: 1px solid var(--silver-border);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 12px rgba(15, 36, 71, 0.04);
+    transition: transform 0.28s var(--ease-architectural),
+                box-shadow 0.28s var(--ease-architectural),
+                border-color 0.25s ease;
+    }
+
+    .core-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(15, 36, 71, 0.09);
+    border-color: var(--silver-metal);
+    }
+
+    .core-service-card.is-clickable { cursor: pointer; }
+
+    .core-card-media {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #eef2f6;
+    overflow: hidden;
+    border-bottom: 1px solid var(--silver-light);
+    }
+
+    .core-row-two .core-card-media { height: 250px; }
+
+    .core-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.55s var(--ease-architectural);
+    }
+
+    .core-service-card:hover .core-card-media img { transform: scale(1.04); }
+
+    .core-card-num-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 36, 71, 0.94);
+    color: var(--silver-metal);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 3px;
+    border-left: 2px solid var(--silver-metal);
+    }
+
+    .core-card-subpage-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--navy-eng);
+    border: 1px solid var(--silver-metal);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    }
+
+    .core-card-body { padding: 22px 22px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+    .core-card-title-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+
+    .core-card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-metal);
+    color: var(--navy-eng);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .core-service-card:hover .core-card-icon { background: var(--navy-eng); color: var(--silver-metal); }
+    .core-card-title-row h3 { font-size: 17.5px; font-weight: 700; color: var(--navy-eng); line-height: 1.35; }
+    .core-card-desc { font-size: 14px; color: #4a5568; line-height: 1.65; margin-bottom: 18px; }
+
+    .core-card-specs {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--silver-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    }
+
+    .spec-line { display: flex; align-items: flex-start; gap: 8px; color: #334155; line-height: 1.45; }
+    .spec-line i { color: var(--navy-eng); margin-top: 3px; font-size: 11px; flex-shrink: 0; }
+    .spec-line strong { color: var(--navy-eng); }
+
+    .core-card-action {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--silver-light);
+    display: flex;
+    justify-content: flex-end;
+    }
+
+    .core-explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    transition: gap 0.2s ease;
+    }
+
+    .core-service-card:hover .core-explore-link { gap: 11px; }
+
+    .subpage-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--silver-light);
+    }
+
+    .back-core-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: var(--subtab-uniform);
+    border: none;
+    outline: none;
+    color: var(--navy-eng);
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    }
+
+    .back-core-btn:hover { background: var(--navy-eng); color: var(--silver-metal); }
+
+    /* ---------------- الوضع 3: صفحة الخبراء المستقلة ---------------- */
+    aside.experts-sidebar-box {
+    width: 285px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 4px;
+    padding: 16px 14px;
+    position: sticky;
+    top: 85px;
+    box-shadow: 0 3px 12px rgba(15, 36, 71, 0.05);
+    }
+
+    .experts-sidebar-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    padding: 6px 8px 12px 8px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--navy-eng);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    }
+
+    .experts-sidebar-title:hover { color: var(--navy-hover); }
+    .experts-sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+    .experts-sidebar-list li {
+    border-bottom: 1.5px solid var(--silver-border);
+    padding: 4px 0;
+    }
+
+    .experts-sidebar-list li:last-child {
+    border-bottom: none;
+    }
+
+    .experts-sidebar-list li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    background-color: var(--subtab-uniform);
+    color: var(--navy-eng);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    border-radius: 3px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
+    }
+
+    .experts-sidebar-list li a:hover,
+    .experts-sidebar-list li a.is-active {
+    background-color: var(--navy-eng);
+    color: #ffffff;
+    border-bottom: 2px solid var(--silver-metal);
+    font-weight: 700;
+    padding-left: 17px;
+    }
+
+    .all-experts-intro {
+    font-size: 15px;
+    line-height: 1.78;
+    color: #4a5568;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--silver-light);
+    }
+
+    .all-experts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .expert-summary-card {
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-border);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-architectural),
+                box-shadow 0.25s var(--ease-architectural),
+                border-color 0.25s ease;
+    }
+
+    .expert-summary-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    box-shadow: 0 12px 24px rgba(15, 36, 71, 0.09);
+    border-color: var(--silver-metal);
+    }
+
+    .expert-card-top-flex {
+    display: flex;
+    gap: 18px;
+    padding: 20px;
+    align-items: center;
+    border-bottom: 1px solid var(--silver-light);
+    background: #ffffff;
+    }
+
+    .expert-card-thumb {
+    width: 95px;
+    height: 110px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 4px;
+    border: 1px solid var(--silver-metal);
+    flex-shrink: 0;
+    }
+
+    .expert-card-head-info h3 { font-size: 18px; font-weight: 700; color: var(--navy-eng); margin-bottom: 6px; }
+    .expert-card-head-info p { font-size: 13px; color: var(--text-muted); line-height: 1.45; margin: 0; }
+
+    .expert-card-excerpt {
+    padding: 18px 20px;
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: #4a5568;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    }
+
+    .expert-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--silver-border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    }
+
+    .expert-card-footer span.view-profile-cta { display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s ease; }
+    .expert-summary-card:hover .expert-card-footer span.view-profile-cta { gap: 10px; }
+
+    .expert-profile-header {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--silver-light);
+    border-left: 4px solid var(--navy-eng);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+    }
+
+    .expert-profile-img {
+    width: 175px;
+    height: 195px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1px solid var(--silver-metal);
+    background: #edf2f7;
+    }
+
+    .expert-profile-meta h2 { font-size: 22px; font-weight: 700; color: var(--navy-eng); margin-bottom: 6px; }
+    .expert-profile-role { font-size: 14.5px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
+    .expert-contact-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .expert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    background: var(--subtab-uniform);
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy-eng);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    }
+
+    .expert-pill:hover { background: var(--navy-eng); color: var(--silver-metal); }
+    .expert-bio-section p { font-size: 15px; line-height: 1.85; color: #3f4b5b; margin-bottom: 14px; }
+
+    /* =====================================================================
+    الوضع 4: صفحة Contact Us الكلاسيكية الهادئة
+    ===================================================================== */
+    .brochure-cover-card {
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(15, 36, 71, 0.04);
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    }
+
+    .cover-text-zone {
+    padding: 36px 42px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    }
+
+    .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    }
+
+    .cover-tag::before { content: ""; width: 24px; height: 2px; background: var(--navy-eng); display: inline-block; }
+    .cover-main-heading { font-size: 34px; font-weight: 900; color: var(--navy-eng); line-height: 1.18; letter-spacing: -0.4px; margin-bottom: 14px; }
+    .cover-lead-text { font-size: 15.5px; color: #4a5568; line-height: 1.65; margin-bottom: 22px; max-width: 600px; }
+    .cover-badges-row { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid var(--silver-light); }
+
+    .silver-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 3px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-eng);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .silver-chip:hover { transform: translateY(-1px); background: var(--navy-eng); color: var(--silver-metal); }
+    .silver-chip i { color: inherit; font-size: 12px; }
+
+    .cover-visual-zone { position: relative; min-height: 280px; background: #eef2f6; border-left: 1px solid var(--silver-metal); overflow: hidden; }
+    .cover-visual-zone img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; animation: imageSettle 1.1s var(--ease-architectural); transition: transform 0.6s var(--ease-architectural); }
+    .brochure-cover-card:hover .cover-visual-zone img { transform: scale(1.025); }
+
+    .cover-visual-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--silver-metal);
+    border-left: 3px solid var(--navy-eng);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    color: var(--navy-eng);
+    font-weight: 600;
+    }
+
+    .brochure-panel {
+    background: #ffffff;
+    border: 1px solid var(--silver-border);
+    border-radius: 4px;
+    padding: 32px 36px;
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.03);
+    }
+
+    .panel-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--silver-light);
+    }
+
+    .panel-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.3px; color: var(--text-muted); margin-bottom: 4px; }
+    .panel-title { font-size: 24px; font-weight: 700; color: var(--navy-eng); line-height: 1.25; }
+    .panel-note { font-size: 13.5px; color: var(--text-muted); max-width: 480px; line-height: 1.55; }
+
+    .why-columns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .why-col-card {
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-border);
+    border-top: 3px solid var(--silver-metal);
+    border-radius: 4px;
+    padding: 20px 20px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    .why-col-card:hover { background: #ffffff; border-top-color: var(--navy-eng); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 36, 71, 0.07); }
+    .why-col-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .why-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    color: var(--navy-eng);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .why-col-card:hover .why-icon-badge { background: var(--navy-eng); color: var(--silver-metal); border-color: var(--navy-eng); transform: scale(1.05); }
+    .why-step-num { font-size: 12px; font-weight: 700; color: #8a96a6; letter-spacing: 0.8px; }
+    .why-col-subtitle { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-muted); margin-top: 2px; }
+    .why-col-heading { font-size: 15.5px; font-weight: 700; color: var(--navy-eng); line-height: 1.4; }
+    .why-col-desc { font-size: 13.5px; color: #4a5568; line-height: 1.55; }
+
+    .timeline-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .phase-box {
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-border);
+    border-left: 3px solid var(--navy-eng);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    }
+
+    .phase-box:hover { background: #ffffff; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 36, 71, 0.07); }
+    .phase-box-head { display: flex; align-items: center; gap: 10px; }
+
+    .phase-num-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 7px;
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy-eng);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .phase-box:hover .phase-num-tag { background: var(--navy-eng); color: var(--silver-metal); border-color: var(--navy-eng); }
+    .phase-box h3 { font-size: 16px; font-weight: 700; color: var(--navy-eng); }
+    .phase-box p { font-size: 13.5px; color: #4a5568; line-height: 1.6; }
+
+    .contact-split-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: stretch; }
+
+    .contact-info-card {
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-top: 4px solid var(--navy-eng);
+    border-radius: 4px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.03);
+    }
+
+    .info-card-head { padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--silver-light); }
+    .info-card-head h3 { font-size: 20px; font-weight: 700; color: var(--navy-eng); margin-top: 4px; }
+
+    .classic-info-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .classic-info-list li { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; transition: transform 0.2s ease; }
+    .classic-info-list li:hover { transform: translateX(3px); }
+    .classic-info-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .info-silver-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-metal);
+    color: var(--navy-eng);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .classic-info-list li:hover .info-silver-icon { background: var(--navy-eng); color: var(--silver-metal); }
+    .info-item-body small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 3px; }
+    .info-item-body span, .info-item-body a { font-size: 14.5px; font-weight: 600; color: var(--navy-eng); text-decoration: none; line-height: 1.5; }
+    .info-item-body a:hover { text-decoration: underline; }
+
+    .copy-silver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--subtab-uniform);
+    border: none;
+    outline: none;
+    color: var(--navy-eng);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.2s;
+    }
+
+    .copy-silver-btn:hover { background: var(--navy-eng); color: var(--silver-metal); }
+
+    .office-hours-strip {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--gray-surface);
+    border: 1px solid var(--silver-border);
+    border-left: 3px solid var(--silver-metal);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-main);
+    }
+
+    .office-hours-strip strong { color: var(--navy-eng); }
+
+    .contact-form-card {
+    background: #ffffff;
+    border: 1px solid var(--silver-metal);
+    border-top: 4px solid var(--silver-metal);
+    border-radius: 4px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 10px rgba(15, 36, 71, 0.03);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy-eng); }
+    .form-group label span.req { color: #b91c1c; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--silver-metal);
+    border-radius: 3px;
+    font-size: 14px;
+    color: #1e293b;
+    background: var(--gray-surface);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--navy-eng);
+    box-shadow: 0 0 0 3px rgba(15, 36, 71, 0.07);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 115px; }
+
+    .form-bottom-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .confidential-hint { font-size: 12.5px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+
+    .submit-inquiry-btn {
+    padding: 12px 26px;
+    background: var(--navy-eng);
+    color: var(--silver-metal);
+    border: none;
+    outline: none;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-inquiry-btn i { transition: transform 0.22s var(--ease-architectural); }
+    .submit-inquiry-btn:hover { background: var(--navy-hover); color: #ffffff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 36, 71, 0.18); }
+    .submit-inquiry-btn:hover i { transform: translate(2px, -2px); }
+
+    .form-feedback {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 3px;
+    font-size: 13.5px;
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+    animation: viewFadeSlide 0.3s var(--ease-architectural);
+    }
+
+    .form-feedback.is-success { display: flex; background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #15803d; color: #14532d; }
+
+    /* =====================================================================
+    التذييل الكلاسيكي الهندسي (Classic Architectural Footer)
+    ===================================================================== */
+    footer.site-footer { background: #ffffff; border-top: 1px solid var(--silver-metal); margin-top: auto; width: 100%; }
+    .footer-inner { max-width: 1320px; margin: 0 auto; padding: 36px 24px 30px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+    .footer-left-col { display: flex; align-items: flex-start; gap: 18px; }
+
+    .footer-emblem-box {
+    width: 56px;
+    height: 56px;
+    background: var(--navy-eng);
+    border-radius: 2px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver-metal);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 36, 71, 0.14);
+    }
+
+    .footer-emblem-box strong { font-size: 14px; font-weight: 900; letter-spacing: 0.8px; line-height: 1; color: var(--silver-metal); }
+    .footer-emblem-box span { font-size: 7px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--silver-metal); margin-top: 3px; }
+    .footer-company-block h4 { font-size: 16px; font-weight: 700; color: var(--navy-eng); margin-bottom: 10px; }
+    .footer-contact-lines { font-size: 13px; color: #4a5568; line-height: 1.75; }
+    .footer-contact-lines a { color: var(--navy-eng); text-decoration: none; font-weight: 500; }
+    .footer-contact-lines a:hover { text-decoration: underline; }
+
+    .footer-right-col { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .footer-social-row { display: flex; align-items: center; gap: 10px; }
+
+    .footer-social-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 3px;
+    background: var(--navy-eng);
+    color: var(--silver-metal);
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-social-badge.silver-variant { background: #e2e8f0; color: var(--navy-eng); border: none; }
+    .footer-social-badge:hover { background: var(--navy-hover); color: #ffffff; transform: translateY(-2px); }
+
+    .footer-links-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; list-style: none; }
+    .footer-links-nav a {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a5568;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--silver-border);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-links-nav a:hover { color: var(--navy-eng); border-bottom-color: var(--navy-eng); }
+    .footer-right-note { font-size: 11.5px; color: #8a96a6; }
+
+    .footer-bottom-bar { background: var(--navy-eng); border-top: 2px solid var(--silver-metal); color: #e2e8f0; font-size: 12.5px; padding: 13px 24px; }
+    .footer-bottom-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    /* =====================================================================
+    ضبط محاذاة النصوص العربية لليمين دون تغيير أماكن العناصر (Layout-Preserving RTL Text)
+    ===================================================================== */
+    html[lang="ar"] .logo-text-group,
+    html[lang="ar"] .nav-dropdown li a,
+    html[lang="ar"] .hero-sidebar-overlay a,
+    html[lang="ar"] .hero-bottom-caption,
+    html[lang="ar"] .welcome-left-overlay,
+    html[lang="ar"] .welcome-right-content,
+    html[lang="ar"] .newsletter-side-box,
+    html[lang="ar"] .newsletter-form-row input,
+    html[lang="ar"] .newsletter-msg,
+    html[lang="ar"] .accordion-header,
+    html[lang="ar"] .sub-item-link,
+    html[lang="ar"] .detail-hero-caption,
+    html[lang="ar"] .section-eyebrow,
+    html[lang="ar"] .section-main-title,
+    html[lang="ar"] .article-body,
+    html[lang="ar"] .meta-box,
+    html[lang="ar"] .core-hero-caption,
+    html[lang="ar"] .core-intro-lead,
+    html[lang="ar"] .core-card-body,
+    html[lang="ar"] .core-card-title-row h3,
+    html[lang="ar"] .core-card-desc,
+    html[lang="ar"] .spec-line,
+    html[lang="ar"] .experts-sidebar-title,
+    html[lang="ar"] .experts-sidebar-list li a,
+    html[lang="ar"] .all-experts-intro,
+    html[lang="ar"] .expert-card-head-info,
+    html[lang="ar"] .expert-card-excerpt,
+    html[lang="ar"] .expert-profile-meta,
+    html[lang="ar"] .expert-bio-section,
+    html[lang="ar"] .cover-text-zone,
+    html[lang="ar"] .cover-visual-caption,
+    html[lang="ar"] .panel-header-flex > div,
+    html[lang="ar"] .panel-note,
+    html[lang="ar"] .why-col-card,
+    html[lang="ar"] .phase-box,
+    html[lang="ar"] .info-card-head,
+    html[lang="ar"] .info-item-body,
+    html[lang="ar"] .office-hours-strip,
+    html[lang="ar"] .form-group,
+    html[lang="ar"] .form-group input,
+    html[lang="ar"] .form-group select,
+    html[lang="ar"] .form-group textarea,
+    html[lang="ar"] .form-feedback,
+    html[lang="ar"] .footer-company-block {
+        direction: rtl;
+        text-align: right;
+    }
+
+    html[lang="ar"] .hero-sidebar-overlay a {
+        justify-content: flex-start;
+    }
+
+    html[lang="ar"] .hero-sidebar-overlay a:hover,
+    html[lang="ar"] .hero-sidebar-overlay a.active-hover {
+        padding-left: 14px;
+        padding-right: 18px;
+    }
+
+    html[lang="ar"] .nav-dropdown li a:hover,
+    html[lang="ar"] .nav-dropdown li a.active-drop {
+        padding-left: 12px;
+        padding-right: 16px;
+    }
+
+    html[lang="ar"] .sub-item-link {
+        padding: 10px 20px 10px 16px;
+    }
+
+    html[lang="ar"] .sub-item-link:hover,
+    html[lang="ar"] .sub-item-link.active-item {
+        padding-left: 16px;
+        padding-right: 24px;
+    }
+
+    html[lang="ar"] .experts-sidebar-list li a:hover,
+    html[lang="ar"] .experts-sidebar-list li a.is-active {
+        padding-left: 14px;
+        padding-right: 17px;
+    }
+
+    html[lang="ar"] .article-body li {
+        padding-left: 0;
+        padding-right: 12px;
+        border-left: none;
+        border-right: 2px solid var(--silver-metal);
+    }
+
+    html[lang="ar"] .meta-box {
+        border-left: none;
+        border-right: 4px solid var(--navy-eng);
+    }
+
+    html[lang="ar"] .expert-profile-header {
+        direction: rtl;
+        border-left: 1px solid var(--silver-light);
+        border-right: 4px solid var(--navy-eng);
+    }
+
+    html[lang="ar"] .expert-card-top-flex {
+        direction: rtl;
+    }
+
+    html[lang="ar"] .cover-visual-caption {
+        border-left: 1px solid var(--silver-metal);
+        border-right: 3px solid var(--navy-eng);
+    }
+
+    html[lang="ar"] .phase-box {
+        border-left: 1px solid var(--silver-border);
+        border-right: 3px solid var(--navy-eng);
+    }
+
+    html[lang="ar"] .classic-info-list li {
+        direction: rtl;
+    }
+
+    html[lang="ar"] .classic-info-list li:hover {
+        transform: translateX(-3px);
+    }
+
+    html[lang="ar"] .office-hours-strip {
+        border-left: 1px solid var(--silver-border);
+        border-right: 3px solid var(--silver-metal);
+    }
+
+    html[lang="ar"] .form-feedback.is-success {
+        border-left: 1px solid #bbf7d0;
+        border-right: 4px solid #15803d;
+    }
+
+    html[lang="ar"] .core-card-title-row {
+        direction: rtl;
+    }
+
+    html[lang="ar"] .presentation-top-bar {
+        direction: rtl;
+        text-align: right;
+    }
+
+    @media (max-width: 1120px) {
+    .header-container { flex-wrap: wrap; padding: 10px 20px; }
+    .header-nav-group { flex-wrap: wrap; width: 100%; justify-content: space-between; }
+    .top-menu { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 992px) {
+    .portal-wrapper[data-view="experts"] .experts-page-view { flex-direction: column; }
+    aside.experts-sidebar-box { width: 100%; position: static; }
+    .hero-slider-wrap { height: auto; }
+    .hero-img { height: 280px; }
+    .hero-sidebar-overlay { position: static; width: 100%; margin-left: 0; }
+    .hero-bottom-caption { position: static; left: 0; right: 0; }
+    .detail-banner-shell { flex-direction: column; height: auto; }
+    .detail-banner-bg-img { position: static; height: 260px; }
+    aside.sidebar-wrapper { position: static; width: 100%; height: auto; margin-left: 0; }
+    .detail-banner-right { padding: 0; }
+    .welcome-split-box { grid-template-columns: 1fr; }
+    .welcome-left-visual { min-height: 230px; }
+    .showcase-bottom-duo { grid-template-columns: 1fr; }
+    .core-row-two, .core-row-three { grid-template-columns: repeat(2, 1fr); }
+    .brochure-cover-card { grid-template-columns: 1fr; }
+    .cover-visual-zone { border-left: none; border-top: 1px solid var(--silver-metal); height: 220px; }
+    .why-columns-grid, .timeline-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) { .all-experts-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 640px) {
+    .core-row-two, .core-row-three, .why-columns-grid, .timeline-cards-grid, .project-gallery-grid, .form-grid { grid-template-columns: 1fr; }
+    .welcome-right-panel, .cover-text-zone, .brochure-panel, .contact-info-card, .contact-form-card { padding: 22px 20px; }
+    .cover-main-heading { font-size: 26px; }
+    .expert-profile-header { flex-direction: column; text-align: center; }
+    .expert-contact-pills { justify-content: center; }
+    .submit-inquiry-btn { width: 100%; }
+    .footer-right-col { align-items: flex-start; }
+    .footer-links-nav { justify-content: flex-start; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    <div class="header-container">
+    <div class="logo-badge" onclick="showHome()">
+        <div class="logo-emblem" aria-hidden="true">
+        <strong>PEC</strong>
+        <span id="logoSubCountry">SYRIA</span>
+        </div>
+        <div class="logo-text-group">
+        <strong><span class="silver-word">PEC</span> <span class="Kohli-word" id="logoMainWord">ENGINEERING</span></strong>
+        <small id="logoTagline">Planning | Engineering | Consulting</small>
+        </div>
+    </div>
+
+    <div class="header-nav-group">
+        <ul class="top-menu" id="topMenu">
+        <li>
+            <a data-mode="home" id="navHome" onclick="showHome()" class="active-nav">Home</a>
+        </li>
+        <li>
+            <a data-cat="projects" id="navProjects" onclick="openFirstCategory()">Water &amp; Projects</a>
+        </li>
+        <li>
+            <a data-cat="cat_core_services" id="navCore" onclick="openCoreServicesPage(null)">
+            <span>Core Services</span>
+            </a>
+            <ul class="nav-dropdown" id="coreServicesNavDropdown"></ul>
+        </li>
+        <li>
+            <a data-cat="cat_experts" id="navExperts" onclick="openExpertsPage(null)">
+            <span>Our Experts &amp; Values</span>
+            </a>
+            <ul class="nav-dropdown" id="expertsNavDropdown"></ul>
+        </li>
+        <li>
+            <a data-cat="cat_contact" id="navContact" onclick="openContactPage()">Contact Us</a>
+        </li>
+        </ul>
+
+        <!-- زر الانتقال السريع للوحة التحكم -->
+        <a href="admin.html?lang=en" class="admin-portal-link admin-nav-target" title="لوحة إدارة الموقع والمشاريع">
+            <i class="fa-solid fa-sliders"></i>
+            <span id="adminBtnLabel">Admin Panel</span>
+        </a>
+
+        <!-- مبدل اللغات -->
+        <div class="lang-flag-switcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-flag-btn is-active" data-lang="en" onclick="selectLanguage('en')" title="English">
+            <svg class="lang-flag-svg" viewBox="0 0 60 30" aria-hidden="true">
+            <rect width="60" height="30" fill="#012169"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
+            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </svg>
+        </button>
+
+        <button type="button" class="lang-flag-btn" data-lang="ar" onclick="selectLanguage('ar')" title="العربية">
+            <svg class="lang-flag-svg" viewBox="0 0 60 30" aria-hidden="true">
+            <rect width="60" height="10" y="0" fill="#007A3D"/>
+            <rect width="60" height="10" y="10" fill="#FFFFFF"/>
+            <rect width="60" height="10" y="20" fill="#000000"/>
+            <polygon points="15,10.8 16.2,14.2 19.8,14.2 16.9,16.3 18,19.7 15,17.6 12,19.7 13.1,16.3 10.2,14.2 13.8,14.2" fill="#CE1126"/>
+            <polygon points="30,10.8 31.2,14.2 34.8,14.2 31.9,16.3 33,19.7 30,17.6 27,19.7 28.1,16.3 25.2,14.2 28.8,14.2" fill="#CE1126"/>
+            <polygon points="45,10.8 46.2,14.2 49.8,14.2 46.9,16.3 48,19.7 45,17.6 42,19.7 43.1,16.3 40.2,14.2 43.8,14.2" fill="#CE1126"/>
+            </svg>
+        </button>
+        </div>  
+    </div>
+    </div>
+</header>
+
+<!-- ================= PORTAL CONTAINER ================= -->
+<div class="portal-wrapper" id="portalWrapper" data-view="home">
+
+    <!-- 1. الرئيسية -->
+    <section class="home-view" id="homeBannerArea">
+    <div class="hero-slider-wrap">
+        <img id="homeHeroImg" class="hero-img" src="" alt="Engineering Showcase">
+
+        <nav class="hero-sidebar-overlay">
+        <ul id="homeOverlayMenu"></ul>
+        </nav>
+
+        <div class="hero-bottom-caption">
+        <div class="caption-eyebrow" id="homeCaptionEyebrow"><span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting</div>
+        <div class="caption-title" id="homeCaptionTitle">Drinking water treatment &amp; urban pumping stations restoration</div>
+        </div>
+    </div>
+
+    <div class="welcome-split-box">
+        <div class="welcome-left-visual">
+        <img id="welcomeLeftImg" src="" alt="PEC Engineering Standards">
+        <div class="welcome-left-overlay" id="welcomeLeftOverlay">
+            <h3 id="welcomeLeftTitle">OUR STANDARDS</h3>
+            <p id="welcomeLeftText"></p>
+        </div>
+        </div>
+
+        <div class="welcome-right-panel">
+        <div class="welcome-right-content" id="welcomeRightContent">
+            <h2 class="welcome-two-tone-title" id="welcomeRightTitle"></h2>
+            <p id="welcomeRightP1"></p>
+            <p id="welcomeRightP2"></p>
+        </div>
+
+        <div class="welcome-dots-row" role="tablist" aria-label="Company Overview Slides">
+            <button type="button" class="welcome-dot-btn is-active" onclick="setWelcomeSlide(0)" aria-label="Slide 1"></button>
+            <button type="button" class="welcome-dot-btn" onclick="setWelcomeSlide(1)" aria-label="Slide 2"></button>
+        </div>
+        </div>
+    </div>
+
+    <div class="showcase-bottom-duo">
+        <div class="presentation-media-card" onclick="openCoreServicesPage(null)">
+        <img id="homeProfileCardImg" src="" alt="PEC Engineering Corporate Presentation">
+        <div class="presentation-top-bar">
+            <strong id="profileCardTitle"><span class="silver-word">PEC</span> <span class="silver-word">Engineering</span> Corporate Profile</strong>
+            <span id="profileCardLoc">Aleppo | Syria</span>
+        </div>
+        </div>
+
+        <div class="newsletter-side-box">
+        <h3 id="newsletterHeading">Newsletter</h3>
+        <p id="newsletterDesc">Subscribe to our newsletter for engineering updates and project announcements.</p>
+        <form class="newsletter-form-row" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required>
+            <button type="submit" id="newsletterBtn">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="newsletterMsg">
+            Thank you for subscribing to the PEC Engineering newsletter.
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- 2. صفحة المشاريع الفرعية -->
+    <section class="detail-view">
+    <div class="detail-banner-shell">
+        <img id="detailHeroImg" class="detail-banner-bg-img" src="" alt="Project Banner">
+
+        <aside class="sidebar-wrapper">
+        <nav class="accordion-menu" id="accordionContainer"></nav>
+        </aside>
+
+        <div class="detail-banner-right">
+        <div class="detail-hero-caption">
+            <div class="caption-eyebrow" id="detailBannerEyebrow"><span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting</div>
+            <div class="caption-title" id="detailBannerTitle"></div>
+        </div>
+        </div>
+    </div>
+
+    <main class="right-column">
+        <div class="content-card" id="detailContentCard">
+        <div class="content-header-row">
+            <div>
+            <h1 class="section-main-title" id="displayTitle"></h1>
+            </div>
+            <button class="print-btn" onclick="window.print()" title="Print">
+            <i class="fa-solid fa-print"></i>
+            </button>
+        </div>
+        <article class="article-body" id="displayBody"></article>
+        </div>
+    </main>
+    </section>
+
+    <!-- 3. صفحة Core Services المستقلة -->
+    <section class="core-services-view" id="coreServicesPageView">
+    <div class="core-hero-banner">
+        <img id="coreHeroImg" class="hero-img" src="" alt="Core Services Banner">
+        <div class="core-hero-caption">
+        <div class="caption-eyebrow" id="coreBannerEyebrow"><span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting</div>
+        <div class="caption-title" id="coreBannerTitle"></div>
+        </div>
+    </div>
+
+    <div class="content-card" id="coreContentCard">
+        <div class="content-header-row" id="coreCardHeaderRow">
+        <div id="coreCardTitleWrap">
+            <div class="section-eyebrow" id="coreDisplayEyebrow">MULTIDISCIPLINARY ENGINEERING CAPABILITIES</div>
+            <h1 class="section-main-title" id="coreDisplayTitle">Core Services</h1>
+        </div>
+        <button class="print-btn" onclick="window.print()" title="Print">
+            <i class="fa-solid fa-print"></i>
+        </button>
+        </div>
+        <article class="article-body" id="coreDisplayBody"></article>
+    </div>
+    </section>
+
+    <!-- 4. صفحة الخبراء المستقلة -->
+    <section class="experts-page-view" id="expertsPageView">
+    <aside class="experts-sidebar-box">
+        <div class="experts-sidebar-title" id="expertsSidebarTitle" onclick="openExpertsPage(null)">Our Experts</div>
+        <ul class="experts-sidebar-list" id="expertsSidebarList"></ul>
+    </aside>
+
+    <main class="right-column">
+        <div class="content-card" id="expertContentCard">
+        <div class="content-header-row is-compact">
+            <button class="print-btn" onclick="window.print()" title="Print">
+            <i class="fa-solid fa-print"></i>
+            </button>
+        </div>
+        <article class="article-body" id="expertPageBody"></article>
+        </div>
+    </main>
+    </section>
+
+    <!-- 5. صفحة التواصل (Contact Us) -->
+    <section class="contact-page-view" id="contactPageView">
+    <div class="brochure-cover-card reveal-item" style="--stagger-delay: 0ms;">
+        <div class="cover-text-zone">
+        <div class="cover-tag" id="contactCoverTag">PEC – Planning, Engineering &amp; Consulting</div>
+        <h1 class="cover-main-heading" id="contactCoverHeading">Engineering Consultancy &amp; Project Delivery</h1>
+        <p class="cover-lead-text" id="contactCoverLead">
+            Integrated multidisciplinary engineering solutions—combining licensed design authority, advanced BIM workflows, and rigorous site supervision from feasibility to handover.
+        </p>
+        <div class="cover-badges-row">
+            <span class="silver-chip" id="contactChip1"><i class="fa-solid fa-certificate"></i> PEC-Licensed Firm</span>
+            <span class="silver-chip" id="contactChip2"><i class="fa-solid fa-location-dot"></i> Aleppo, Syria</span>
+        </div>
+        </div>
+
+        <div class="cover-visual-zone">
+        <img id="contactCoverImg" src="" alt="PEC Engineering Headquarters">
+        <div class="cover-visual-caption" id="contactVisualCaption">
+            Single-Point Engineering Accountability | Survey, Design &amp; Supervision
+        </div>
+        </div>
+    </div>
+
+    <div class="brochure-panel reveal-item" style="--stagger-delay: 80ms;">
+        <div class="panel-header-flex">
+        <div>
+            <div class="panel-kicker" id="whyKicker">Core Engineering Advantages</div>
+            <h2 class="panel-title" id="whyTitle">Why Choose Us</h2>
+        </div>
+        <p class="panel-note" id="whyNote">
+            Academic rigor paired with proven field execution across water infrastructure, structural engineering, and complex rehabilitation projects.
+        </p>
+        </div>
+
+        <div class="why-columns-grid">
+        <div class="why-col-card reveal-item" style="--stagger-delay: 60ms;">
+            <div class="why-col-top">
+            <span class="why-icon-badge"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="why-step-num">01</span>
+            </div>
+            <div class="why-col-subtitle" id="whySub1">Accredited Engineering Authority</div>
+            <h3 class="why-col-heading" id="whyHead1">PEC-licensed – Full disciplinary coverage.</h3>
+            <p class="why-col-desc" id="whyDesc1">Certified across architectural, structural, civil, water, and MEP engineering disciplines.</p>
+        </div>
+
+        <div class="why-col-card reveal-item" style="--stagger-delay: 130ms;">
+            <div class="why-col-top">
+            <span class="why-icon-badge"><i class="fa-solid fa-layer-group"></i></span>
+            <span class="why-step-num">02</span>
+            </div>
+            <div class="why-col-subtitle" id="whySub2">End-to-End Accountability</div>
+            <h3 class="why-col-heading" id="whyHead2">Single responsibility for surveys, design &amp; supervision.</h3>
+            <p class="why-col-desc" id="whyDesc2">Unified technical management from initial site investigation through final commissioning.</p>
+        </div>
+
+        <div class="why-col-card reveal-item" style="--stagger-delay: 200ms;">
+            <div class="why-col-top">
+            <span class="why-icon-badge"><i class="fa-solid fa-compass-drafting"></i></span>
+            <span class="why-step-num">03</span>
+            </div>
+            <div class="why-col-subtitle" id="whySub3">Digital Engineering Precision</div>
+            <h3 class="why-col-heading" id="whyHead3">State-of-the-art software (BIM, AutoCAD, ETABS, etc.).</h3>
+            <p class="why-col-desc" id="whyDesc3">Clash-free 3D coordination, structural modeling, and accurate bills of quantities.</p>
+        </div>
+
+        <div class="why-col-card reveal-item" style="--stagger-delay: 270ms;">
+            <div class="why-col-top">
+            <span class="why-icon-badge"><i class="fa-solid fa-calendar-check"></i></span>
+            <span class="why-step-num">04</span>
+            </div>
+            <div class="why-col-subtitle" id="whySub4">Schedule &amp; Cost Control</div>
+            <h3 class="why-col-heading" id="whyHead4">On-time, on-budget delivery.</h3>
+            <p class="why-col-desc" id="whyDesc4">Structured milestone tracking and value engineering to protect project budgets.</p>
+        </div>
+
+        <div class="why-col-card reveal-item" style="--stagger-delay: 340ms;">
+            <div class="why-col-top">
+            <span class="why-icon-badge"><i class="fa-solid fa-award"></i></span>
+            <span class="why-step-num">05</span>
+            </div>
+            <div class="why-col-subtitle" id="whySub5">Verified Field Experience</div>
+            <h3 class="why-col-heading" id="whyHead5">Proven track record of successful projects.</h3>
+            <p class="why-col-desc" id="whyDesc5">Trusted by international agencies, public authorities, and major private institutions.</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="brochure-panel reveal-item" style="--stagger-delay: 80ms;">
+        <div class="panel-header-flex">
+        <div>
+            <div class="panel-kicker" id="wfKicker">Project Delivery Lifecycle</div>
+            <h2 class="panel-title" id="wfTitle">Our 6-Phase Workflow – From Concept to Reality</h2>
+        </div>
+        <p class="panel-note" id="wfNote">
+            A systematic six-stage engineering sequence ensuring technical clarity, transparent tendering, and disciplined site administration.
+        </p>
+        </div>
+
+        <div class="timeline-cards-grid">
+        <div class="phase-box reveal-item" style="--stagger-delay: 60ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">01</span><h3 id="phHead1">Pre Design</h3></div>
+            <p id="phDesc1">Feasibility, site analysis, topographic &amp; geotechnical surveys.</p>
+        </div>
+        <div class="phase-box reveal-item" style="--stagger-delay: 120ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">02</span><h3 id="phHead2">Schematic Design</h3></div>
+            <p id="phDesc2">Basic drawings (site plan, floor plans, elevations).</p>
+        </div>
+        <div class="phase-box reveal-item" style="--stagger-delay: 180ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">03</span><h3 id="phHead3">Design Development</h3></div>
+            <p id="phDesc3">Detailing &amp; coordination of all disciplines.</p>
+        </div>
+        <div class="phase-box reveal-item" style="--stagger-delay: 240ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">04</span><h3 id="phHead4">Construction Documents</h3></div>
+            <p id="phDesc4">Shop drawings, specs, BOQ.</p>
+        </div>
+        <div class="phase-box reveal-item" style="--stagger-delay: 300ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">05</span><h3 id="phHead5">Bidding &amp; Negotiation</h3></div>
+            <p id="phDesc5">Contractor selection &amp; award.</p>
+        </div>
+        <div class="phase-box reveal-item" style="--stagger-delay: 360ms;">
+            <div class="phase-box-head"><span class="phase-num-tag">06</span><h3 id="phHead6">Construction Administration</h3></div>
+            <p id="phDesc6">Site supervision, payment review, handover.</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="contact-split-grid">
+        <aside class="contact-info-card reveal-item" style="--stagger-delay: 80ms;">
+        <div>
+            <div class="info-card-head">
+            <div class="panel-kicker" id="infoKicker">Contact Information</div>
+            <h3 id="infoTitle">PEC – Planning, Execution &amp; Consulting</h3>
+            </div>
+
+            <ul class="classic-info-list">
+            <li>
+                <span class="info-silver-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <div class="info-item-body">
+                <small id="lblAddress">Address</small>
+                <span id="valAddress">Baghdad Station Area - Aleppo - Syria</span>
+                </div>
+            </li>
+            <li>
+                <span class="info-silver-icon"><i class="fa-solid fa-phone"></i></span>
+                <div class="info-item-body">
+                <small id="lblPhone">Phone</small>
+                <span dir="ltr">+963 944 262 587</span>
+                </div>
+            </li>
+            <li>
+                <span class="info-silver-icon"><i class="fa-solid fa-envelope"></i></span>
+                <div class="info-item-body">
+                <small id="lblEmail">Email</small>
+                <div>
+                    <a href="mailto:info@pec-syria.com">info@pec-syria.com</a>
+                    <button type="button" class="copy-silver-btn" id="copyEmailBtn" onclick="copyEmail('info@pec-syria.com', this)">
+                    <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+                </div>
+            </li>
+            <li>
+                <span class="info-silver-icon"><i class="fa-solid fa-globe"></i></span>
+                <div class="info-item-body">
+                <small id="lblWeb">Website</small>
+                <a href="https://www.pec-syria.com" target="_blank" rel="noopener">www.pec-syria.com</a>
+                </div>
+            </li>
+            </ul>
+        </div>
+
+        <div class="office-hours-strip">
+            <div id="officeHoursText">
+            <strong>Office Hours:</strong> Sun – Thu, 09:00 AM – 05:00 PM
+            </div>
+            <i class="fa-regular fa-clock" style="color: var(--navy-eng);"></i>
+        </div>
+        </aside>
+
+        <div class="contact-form-card reveal-item" style="--stagger-delay: 160ms;">
+        <div class="info-card-head">
+            <div class="panel-kicker" id="formKicker">Direct Correspondence</div>
+            <h3 id="formTitle">Send an Engineering Inquiry</h3>
+        </div>
+
+        <form id="pecContactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-grid">
+            <div class="form-group">
+                <label for="cName" id="lblCName">Full Name <span class="req">*</span></label>
+                <input type="text" id="cName" placeholder="e.g. Eng. Ahmad Al-Hassan" required>
+            </div>
+            <div class="form-group">
+                <label for="cOrg" id="lblCOrg">Organization / Institution</label>
+                <input type="text" id="cOrg" placeholder="Company, University, or Agency">
+            </div>
+            <div class="form-group">
+                <label for="cEmail" id="lblCEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="cEmail" placeholder="name@organization.com" required>
+            </div>
+            <div class="form-group">
+                <label for="cPhone" id="lblCPhone">Phone Number</label>
+                <input type="tel" id="cPhone" placeholder="+963 ...">
+            </div>
+            <div class="form-group full-width">
+                <label for="cService" id="lblCService">Engineering Discipline / Inquiry Type <span class="req">*</span></label>
+                <select id="cService" required>
+                <option value="" id="optDefault">-- Select Engineering Scope --</option>
+                <option value="Water & Sanitation" id="optWater">Water Stations &amp; Sanitation Consultancy</option>
+                <option value="Design & BIM" id="optDesign">Architectural, Structural, MEP &amp; BIM Design</option>
+                <option value="Surveys & Geotech" id="optSurveys">Topographic (Drone) &amp; Geotechnical Surveys</option>
+                <option value="Rehabilitation" id="optRehab">Rehabilitation &amp; Seismic Retrofitting</option>
+                <option value="Tender & Supervision" id="optTender">Tender Documents, BOQ &amp; Site Supervision</option>
+                <option value="General" id="optGeneral">General Consultation / Partnership</option>
+                </select>
+            </div>
+            <div class="form-group full-width">
+                <label for="cMessage" id="lblCMessage">Project Brief or Message <span class="req">*</span></label>
+                <textarea id="cMessage" placeholder="Briefly describe your project location, scope, and timeline..." required></textarea>
+            </div>
+            </div>
+
+            <div class="form-bottom-bar">
+            <span class="confidential-hint">
+                <i class="fa-solid fa-shield-halved" style="color: var(--navy-eng);"></i>
+                <span id="confidentialText">Confidential engineering correspondence</span>
+            </span>
+
+            <button type="submit" class="submit-inquiry-btn">
+                <span id="submitBtnText">Submit Inquiry</span>
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            </div>
+
+            <div id="contactFeedback" class="form-feedback">
+            <i class="fa-solid fa-circle-check" style="font-size:18px; margin-top:2px;"></i>
+            <div id="contactFeedbackText"></div>
+            </div>
+        </form>
+        </div>
+    </div>
+    </section>
+
+</div>
+
+<!-- ================= CLASSIC ENGINEERING FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+    <div class="footer-left-col">
+        <div class="footer-emblem-box" aria-hidden="true">
+        <strong>PEC</strong>
+        <span id="footerEmblemSub">ENGINEERING</span>
+        </div>
+
+        <div class="footer-company-block">
+        <h4 id="footerCompanyHeading"><span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting, Aleppo</h4>
+        <div class="footer-contact-lines" id="footerContactLines">
+            Baghdad Station Area | Aleppo | Syria<br>
+            Phone: +963 (21) 222-XXXX<br>
+            E-Mail: <a href="mailto:info@pec-syria.com">info@pec-syria.com</a> &nbsp;|&nbsp;
+            Web: <a href="https://www.pec-syria.com" target="_blank" rel="noopener">www.pec-syria.com</a>
+        </div>
+        </div>
+    </div>
+
+    <div class="footer-right-col">
+        <div class="footer-social-row">
+        <a class="footer-social-badge silver-variant" onclick="openContactPage()" title="Direct Inquiry" style="cursor:pointer;">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a class="footer-social-badge" href="https://www.pec-syria.com" target="_blank" rel="noopener" title="LinkedIn & Official Portal">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        </div>
+
+        <ul class="footer-links-nav">
+        <li><a id="fNavHome" onclick="showHome()">Home</a></li>
+        <li><a id="fNavProjects" onclick="openFirstCategory()">Water &amp; Projects</a></li>
+        <li><a id="fNavCore" onclick="openCoreServicesPage(null)">Core Services</a></li>
+        <li><a id="fNavExperts" onclick="openExpertsPage(null)">Our Experts</a></li>
+        <li><a id="fNavContact" onclick="openContactPage()">Contact Us</a></li>
+        <li><a href="admin.html?lang=en" class="admin-nav-target" style="color:var(--navy-eng); font-weight:700;"><i class="fa-solid fa-sliders"></i> <span id="fAdminBtnLabel">Admin Panel</span></a></li>
+        </ul>
+
+        <div class="footer-right-note" id="footerRightNote"><span class="silver-word" style="font-weight:700;">PEC</span> – Planning, <span class="silver-word" style="font-weight:700;">Engineering</span> &amp; Consulting | Aleppo | Syria</div>
+    </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+    <div class="footer-bottom-inner">
+        <span id="footerCopyright">Copyright &copy; <span class="silver-word" style="font-weight:700;">PEC</span> – Planning, <span class="silver-word" style="font-weight:700;">Engineering</span> &amp; Consulting. All rights reserved.</span>
+        <span class="silver-word" id="footerBottomTag">Planning | Engineering | Consulting</span>
+    </div>
+    </div>
+</footer>
+
+<script src="shared-data.js"></script>
+<script>
+    let PEC_DATA = getPecData();
+    let SITE_IMAGES = PEC_DATA.siteImages;
+    let welcomeSlidesData = PEC_DATA.welcomeSlides;
+    let expertsData = PEC_DATA.experts;
+    let coreServicesData = PEC_DATA.coreServices;
+    let portfolioData = PEC_DATA.portfolio;
+
+    function reloadPortalData() {
+      PEC_DATA = getPecData();
+      SITE_IMAGES = PEC_DATA.siteImages;
+      welcomeSlidesData = PEC_DATA.welcomeSlides;
+      expertsData = PEC_DATA.experts;
+      coreServicesData = PEC_DATA.coreServices;
+      portfolioData = PEC_DATA.portfolio;
+    }
+
+    const UI_STRINGS = {
+    en: {
+        logoSubCountry: "SYRIA",
+        logoMainWord: "ENGINEERING",
+        logoTagline: "Planning | Engineering | Consulting",
+        navHome: "Home",
+        navProjects: "Water & Projects",
+        navCore: "Core Services",
+        navExperts: "Our Experts & Values",
+        navContact: "Contact Us",
+        adminBtnLabel: "Admin Panel",
+        eyebrowHtml: '<span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting',
+        profileCardTitle: '<span class="silver-word">PEC</span> <span class="silver-word">Engineering</span> Corporate Profile',
+        profileCardLoc: "Aleppo | Syria",
+        newsletterHeading: "Newsletter",
+        newsletterDesc: "Subscribe to our newsletter for engineering updates and project announcements.",
+        newsletterPlaceholder: "Enter your email address...",
+        newsletterBtn: "Subscribe",
+        newsletterMsg: "Thank you for subscribing to the PEC Engineering newsletter.",
+        coreDisplayEyebrow: "MULTIDISCIPLINARY ENGINEERING CAPABILITIES",
+        coreIntroLead: "PEC offers end-to-end engineering capabilities spanning aerial topographic surveying, geotechnical investigations, multidisciplinary design, tender documentation, and BIM coordination.",
+        serviceBadge: "Service",
+        divisionPage: "Division Page",
+        openDivisionPage: "Open Division Page",
+        backToCore: "Back to All Core Services",
+        expertsSidebarTitle: "Our Experts",
+        allExpertsHeading: "Our Experts & Advisory Board",
+        allExpertsIntro: "PEC is led by senior university professors, Ph.D. holders, and accredited consultant engineers combining decades of academic leadership with large-scale infrastructure and structural execution.",
+        viewFullProfile: "View Full Profile",
+        backToAllExperts: "Back to All Experts",
+        contactCoverTag: "PEC – Planning, Engineering & Consulting",
+        contactCoverHeading: "Engineering Consultancy & Project Delivery",
+        contactCoverLead: "Integrated multidisciplinary engineering solutions—combining licensed design authority, advanced BIM workflows, and rigorous site supervision from feasibility to handover.",
+        contactChip1: '<i class="fa-solid fa-certificate"></i> PEC-Licensed Firm',
+        contactChip2: '<i class="fa-solid fa-location-dot"></i> Aleppo, Syria',
+        contactVisualCaption: "Single-Point Engineering Accountability | Survey, Design & Supervision",
+        whyKicker: "Core Engineering Advantages",
+        whyTitle: "Why Choose Us",
+        whyNote: "Academic rigor paired with proven field execution across water infrastructure, structural engineering, and complex rehabilitation projects.",
+        whySub1: "Accredited Engineering Authority",
+        whyHead1: "PEC-licensed – Full disciplinary coverage.",
+        whyDesc1: "Certified across architectural, structural, civil, water, and MEP engineering disciplines.",
+        whySub2: "End-to-End Accountability",
+        whyHead2: "Single responsibility for surveys, design & supervision.",
+        whyDesc2: "Unified technical management from initial site investigation through final commissioning.",
+        whySub3: "Digital Engineering Precision",
+        whyHead3: "State-of-the-art software (BIM, AutoCAD, ETABS, etc.).",
+        whyDesc3: "Clash-free 3D coordination, structural modeling, and accurate bills of quantities.",
+        whySub4: "Schedule & Cost Control",
+        whyHead4: "On-time, on-budget delivery.",
+        whyDesc4: "Structured milestone tracking and value engineering to protect project budgets.",
+        whySub5: "Verified Field Experience",
+        whyHead5: "Proven track record of successful projects.",
+        whyDesc5: "Trusted by international agencies, public authorities, and major private institutions.",
+        wfKicker: "Project Delivery Lifecycle",
+        wfTitle: "Our 6-Phase Workflow – From Concept to Reality",
+        wfNote: "A systematic six-stage engineering sequence ensuring technical clarity, transparent tendering, and disciplined site administration.",
+        phHead1: "Pre Design",
+        phDesc1: "Feasibility, site analysis, topographic & geotechnical surveys.",
+        phHead2: "Schematic Design",
+        phDesc2: "Basic drawings (site plan, floor plans, elevations).",
+        phHead3: "Design Development",
+        phDesc3: "Detailing & coordination of all disciplines.",
+        phHead4: "Construction Documents",
+        phDesc4: "Shop drawings, specs, BOQ.",
+        phHead5: "Bidding & Negotiation",
+        phDesc5: "Contractor selection & award.",
+        phHead6: "Construction Administration",
+        phDesc6: "Site supervision, payment review, handover.",
+        infoKicker: "Contact Information",
+        infoTitle: "PEC – Planning, Execution & Consulting",
+        lblAddress: "Address",
+        valAddress: "Baghdad Station Area - Aleppo - Syria",
+        lblPhone: "Phone",
+        lblEmail: "Email",
+        copyBtn: '<i class="fa-regular fa-copy"></i> Copy',
+        copiedBtn: '<i class="fa-solid fa-check"></i> Copied',
+        lblWeb: "Website",
+        officeHoursText: "<strong>Office Hours:</strong> Sun – Thu, 09:00 AM – 05:00 PM",
+        formKicker: "Direct Correspondence",
+        formTitle: "Send an Engineering Inquiry",
+        lblCName: 'Full Name <span class="req">*</span>',
+        phCName: "e.g. Eng. Ahmad Al-Hassan",
+        lblCOrg: "Organization / Institution",
+        phCOrg: "Company, University, or Agency",
+        lblCEmail: 'Email Address <span class="req">*</span>',
+        lblCPhone: "Phone Number",
+        lblCService: 'Engineering Discipline / Inquiry Type <span class="req">*</span>',
+        optDefault: "-- Select Engineering Scope --",
+        optWater: "Water Stations & Sanitation Consultancy",
+        optDesign: "Architectural, Structural, MEP & BIM Design",
+        optSurveys: "Topographic (Drone) & Geotechnical Surveys",
+        optRehab: "Rehabilitation & Seismic Retrofitting",
+        optTender: "Tender Documents, BOQ & Site Supervision",
+        optGeneral: "General Consultation / Partnership",
+        lblCMessage: 'Project Brief or Message <span class="req">*</span>',
+        phCMessage: "Briefly describe your project location, scope, and timeline...",
+        confidentialText: "Confidential engineering correspondence",
+        submitBtnText: "Submit Inquiry",
+        footerEmblemSub: "ENGINEERING",
+        footerCompanyHeading: '<span class="silver-word">PEC</span> – Planning, <span class="silver-word">Engineering</span> &amp; Consulting, Aleppo',
+        footerRightNote: '<span class="silver-word" style="font-weight:700;">PEC</span> – Planning, <span class="silver-word" style="font-weight:700;">Engineering</span> &amp; Consulting | Aleppo | Syria',
+        footerCopyright: 'Copyright &copy; <span class="silver-word" style="font-weight:700;">PEC</span> – Planning, <span class="silver-word" style="font-weight:700;">Engineering</span> &amp; Consulting. All rights reserved.',
+        footerBottomTag: "Planning | Engineering | Consulting"
+    },
+    ar: {
+        logoSubCountry: "سوريا",
+        logoMainWord: "للهندسة",
+        logoTagline: "تخطيط | هندسة | استشارات",
+        navHome: "الرئيسية",
+        navProjects: "المياه والمشاريع",
+        navCore: "الخدمات الأساسية",
+        navExperts: "خبراؤنا وقيمنا",
+        navContact: "تواصل معنا",
+        adminBtnLabel: "لوحة التحكم",
+        eyebrowHtml: '<span class="silver-word">PEC</span> – للتخطيط و<span class="silver-word">الهندسة</span> والاستشارات',
+        profileCardTitle: 'الملف التعريفي لشركة <span class="silver-word">PEC</span> <span class="silver-word">للهندسة</span>',
+        profileCardLoc: "حلب | سوريا",
+        newsletterHeading: "النشرة البريدية",
+        newsletterDesc: "اشترك في نشرتنا البريدية للحصول على آخر المستجدات الهندسية وأخبار المشاريع.",
+        newsletterPlaceholder: "أدخل بريدك الإلكتروني...",
+        newsletterBtn: "اشتراك",
+        newsletterMsg: "شكراً لاشتراكك في النشرة البريدية لشركة PEC للهندسة.",
+        coreDisplayEyebrow: "القدرات الهندسية متعددة التخصصات",
+        coreIntroLead: "تقدم شركة PEC قدرات هندسية متكاملة تشمل المسح الطبوغرافي الجوي، التحريات الجيوتقنية، التصميم متعدد التخصصات، وثائق المناقصات، وتنسيق نمذجة معلومات البناء (BIM).",
+        serviceBadge: "خدمة",
+        divisionPage: "صفحة القسم",
+        openDivisionPage: "فتح صفحة القسم",
+        backToCore: "العودة إلى جميع الخدمات الأساسية",
+        expertsSidebarTitle: "خبراؤنا",
+        allExpertsHeading: "خبراؤنا والهيئة الاستشارية",
+        allExpertsIntro: "يقود شركة PEC نخبة من أساتذة الجامعات وحملة شهادة الدكتوراه والمهندسين الاستشاريين المعتمدين، جامعِين بين الريادة الأكاديمية والخبرة التنفيذية الواسعة في مشاريع البنى التحتية والهندسة الإنشائية.",
+        viewFullProfile: "عرض السيرة الكاملة",
+        backToAllExperts: "العودة إلى جميع الخبراء",
+        contactCoverTag: "PEC – للتخطيط والهندسة والاستشارات",
+        contactCoverHeading: "الاستشارات الهندسية وإدارة وتنفيذ المشاريع",
+        contactCoverLead: "حلول هندسية متكاملة متعددة التخصصات تجمع بين الاعتماد الهندسي المرخص، وتقنيات BIM المتقدمة، والإشراف الميداني الدقيق من دراسة الجدوى وحتى التسليم.",
+        contactChip1: '<i class="fa-solid fa-certificate"></i> شركة هندسية مرخصة (PEC)',
+        contactChip2: '<i class="fa-solid fa-location-dot"></i> حلب، سوريا',
+        contactVisualCaption: "مسؤولية هندسية موحدة | المسح، التصميم والإشراف",
+        whyKicker: "المزايا الهندسية الجوهرية",
+        whyTitle: "لماذا تختارنا",
+        whyNote: "صرامة أكاديمية مقترنة بخبرة تنفيذية مثبتة في مشاريع البنى التحتية للمياه والهندسة الإنشائية وإعادة التأهيل.",
+        whySub1: "مرجعية هندسية معتمدة",
+        whyHead1: "ترخيص PEC – تغطية شاملة لكافة التخصصات.",
+        whyDesc1: "معتمدون في التخصصات المعمارية والإنشائية والمدنية وهندسة المياه والأعمال الكهروميكانيكية (MEP).",
+        whySub2: "مسؤولية شاملة من البداية للنهاية",
+        whyHead2: "مسؤولية موحدة للمسح والتصميم والإشراف.",
+        whyDesc2: "إدارة فنية موحدة بدءاً من التحريات الموقع الأولية وحتى التشغيل النهائي والتسليم.",
+        whySub3: "دقة الهندسة الرقمية",
+        whyHead3: "أحدث البرمجيات الهندسية (BIM, AutoCAD, ETABS).",
+        whyDesc3: "تنسيق ثلاثي الأبعاد خالٍ من التعارضات، ونمذجة إنشائية دقيقة، وجداول كميات محكمة.",
+        whySub4: "ضبط الجدول الزمني والتكاليف",
+        whyHead4: "التسليم في الوقت المحدد وضمن الميزانية.",
+        whyDesc4: "تتبع مرحلي منظم وتطبيق الهندسة القيمية لحماية ميزانيات المشاريع.",
+        whySub5: "خبرة ميدانية موثقة",
+        whyHead5: "سجل حافل بالمشاريع الناجحة.",
+        whyDesc5: "نحظى بثقة المنظمات الدولية والهيئات العامة وكبرى المؤسسات الخاصة.",
+        wfKicker: "دورة حياة تسليم المشاريع",
+        wfTitle: "منهجية العمل من 6 مراحل – من الفكرة إلى الواقع",
+        wfNote: "تسلسل هندسي منهجي من ست مراحل يضمن الوضوح الفني، وشفافية المناقصات، والإدارة الميدانية المنضبطة.",
+        phHead1: "مرحلة ما قبل التصميم",
+        phDesc1: "دراسات الجدوى، تحليل الموقع، والمسوحات الطبوغرافية والجيوتقنية.",
+        phHead2: "التصميم الأولي",
+        phDesc2: "المخططات الأساسية (الموقع العام، المساقط الأفقية، والواجهات).",
+        phHead3: "تطوير التصميم",
+        phDesc3: "التفاصيل التنفيذية والتنسيق الكامل بين جميع التخصصات الهندسية.",
+        phHead4: "وثائق البناء والتنفيذ",
+        phDesc4: "المخططات التنفيذية (Shop Drawings)، المواصفات الفنية، وجداول الكميات.",
+        phHead5: "المناقصات والتفاوض",
+        phDesc5: "تقييم العروض واختيار المقاولين وإرساء العقود.",
+        phHead6: "إدارة التنفيذ والإشراف",
+        phDesc6: "الإشراف الميداني، تدقيق الكشوف المالية، والاستلام النهائي.",
+        infoKicker: "معلومات التواصل",
+        infoTitle: "PEC – للتخطيط والتنفيذ والاستشارات",
+        lblAddress: "العنوان",
+        valAddress: "منطقة محطة بغداد - حلب - سوريا",
+        lblPhone: "الهاتف",
+        lblEmail: "البريد الإلكتروني",
+        copyBtn: '<i class="fa-regular fa-copy"></i> نسخ',
+        copiedBtn: '<i class="fa-solid fa-check"></i> تم النسخ',
+        lblWeb: "الموقع الإلكتروني",
+        officeHoursText: "<strong>ساعات العمل:</strong> الأحد – الخميس، 09:00 صباحاً – 05:00 مساءً",
+        formKicker: "المراسلة المباشرة",
+        formTitle: "أرسل استفساراً هندسياً",
+        lblCName: 'الاسم الكامل <span class="req">*</span>',
+        phCName: "مثال: م. أحمد الحسن",
+        lblCOrg: "الجهة / المؤسسة",
+        phCOrg: "شركة، جامعة، أو منظمة",
+        lblCEmail: 'البريد الإلكتروني <span class="req">*</span>',
+        lblCPhone: "رقم الهاتف",
+        lblCService: 'التخصص الهندسي / نوع الاستفسار <span class="req">*</span>',
+        optDefault: "-- اختر النطاق الهندسي المطلوب --",
+        optWater: "استشارات محطات المياه والصرف الصحي",
+        optDesign: "التصميم المعماري والإنشائي و MEP و BIM",
+        optSurveys: "المسح الطبوغرافي بالدرون والدراسات الجيوتقنية",
+        optRehab: "إعادة التأهيل والتدعيم الزلزالي للمباني",
+        optTender: "وثائق المناقصات وجداول الكميات والإشراف الميداني",
+        optGeneral: "استشارة عامة / شراكة",
+        lblCMessage: 'ملخص المشروع أو الرسالة <span class="req">*</span>',
+        phCMessage: "يرجى وصف موقع المشروع ونطاق الأعمال والجدول الزمني باختصار...",
+        confidentialText: "مراسلات هندسية سرية وموثوقة",
+        submitBtnText: "إرسال الاستفسار",
+        footerEmblemSub: "للهندسة",
+        footerCompanyHeading: '<span class="silver-word">PEC</span> – للتخطيط و<span class="silver-word">الهندسة</span> والاستشارات، حلب',
+        footerRightNote: '<span class="silver-word" style="font-weight:700;">PEC</span> – للتخطيط و<span class="silver-word" style="font-weight:700;">الهندسة</span> والاستشارات | حلب | سوريا',
+        footerCopyright: 'جميع الحقوق محفوظة &copy; <span class="silver-word" style="font-weight:700;">PEC</span> – للتخطيط و<span class="silver-word" style="font-weight:700;">الهندسة</span> والاستشارات.',
+        footerBottomTag: "تخطيط | هندسة | استشارات"
+    }
+    };
+
+    let viewMode = "home";
+    let activeCatId = portfolioData[0] ? portfolioData[0].id : "cat_water";
+    let activeItemId = (portfolioData[0] && portfolioData[0].items[0]) ? portfolioData[0].items[0].id : null;
+    let activeCoreSubId = null;
+    let activeCoreFilter = "all";
+    let activeExpertId = null;
+    let openCatId = activeCatId;
+    let homeSlideIdx = 0;
+    let currentWelcomeSlide = 0;
+    let isHomeHovered = false;
+    let revealObserver = null;
+    let currentLang = "en";
+
+    // اكتشاف اللغة المشتركة من الرابط (?lang=ar أو ?lang=en) أو من localStorage
+    function detectPortalLang() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get("lang");
+      if (paramLang === "en" || paramLang === "ar") {
+        localStorage.setItem("PEC_PORTAL_LANG", paramLang);
+        return paramLang;
+      }
+      const storedLang = localStorage.getItem("PEC_PORTAL_LANG") || localStorage.getItem("pec_lang") || localStorage.getItem("lang");
+      if (storedLang === "en" || storedLang === "ar") {
+        return storedLang;
+      }
+      return "en";
+    }
+
+    // تحديث روابط لوحة التحكم في الهيدر والفوتر لتمرر اللغة الحالية تلقائياً
+    function syncAdminLinks(lang) {
+      document.querySelectorAll(".admin-nav-target").forEach(link => {
+        link.href = `admin.html?lang=${lang}`;
+      });
+      const fAdminLabel = document.getElementById("fAdminBtnLabel");
+      if (fAdminLabel) {
+        fAdminLabel.innerText = UI_STRINGS[lang].adminBtnLabel;
+      }
+    }
+
+    function initStaticImages() {
+      const firstCat = portfolioData[0];
+      const firstItem = firstCat && firstCat.items[0];
+      document.getElementById("homeHeroImg").src = firstCat ? firstCat.heroImage : "";
+      document.getElementById("welcomeLeftImg").src = welcomeSlidesData[0] ? welcomeSlidesData[0].leftImg : SITE_IMAGES.home.welcome_slide_1_left;
+      document.getElementById("homeProfileCardImg").src = SITE_IMAGES.home.corporate_profile_card;
+      document.getElementById("detailHeroImg").src = firstItem ? firstItem.image : (firstCat ? firstCat.heroImage : "");
+      document.getElementById("coreHeroImg").src = coreServicesData.heroImage;
+      document.getElementById("contactCoverImg").src = SITE_IMAGES.contact.cover_banner;
+    }
+
+    function t(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[currentLang] || obj.en || "";
+    }
+
+    function applyStaticTranslations() {
+      const s = UI_STRINGS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.setAttribute("dir", "ltr");
+
+      document.getElementById("logoSubCountry").innerText = s.logoSubCountry;
+      document.getElementById("logoMainWord").innerText = s.logoMainWord;
+      document.getElementById("logoTagline").innerText = s.logoTagline;
+      document.getElementById("navHome").innerText = s.navHome;
+      document.getElementById("navProjects").innerText = s.navProjects;
+      document.querySelector("#navCore span").innerText = s.navCore;
+      document.querySelector("#navExperts span").innerText = s.navExperts;
+      document.getElementById("navContact").innerText = s.navContact;
+      document.getElementById("adminBtnLabel").innerText = s.adminBtnLabel;
+
+      document.getElementById("profileCardTitle").innerHTML = s.profileCardTitle;
+      document.getElementById("profileCardLoc").innerText = s.profileCardLoc;
+      document.getElementById("newsletterHeading").innerText = s.newsletterHeading;
+      document.getElementById("newsletterDesc").innerText = s.newsletterDesc;
+      document.getElementById("newsletterEmail").placeholder = s.newsletterPlaceholder;
+      document.getElementById("newsletterBtn").innerText = s.newsletterBtn;
+      document.getElementById("newsletterMsg").innerText = s.newsletterMsg;
+
+      document.getElementById("expertsSidebarTitle").innerText = s.expertsSidebarTitle;
+
+      document.getElementById("contactCoverTag").innerText = s.contactCoverTag;
+      document.getElementById("contactCoverHeading").innerText = s.contactCoverHeading;
+      document.getElementById("contactCoverLead").innerText = s.contactCoverLead;
+      document.getElementById("contactChip1").innerHTML = s.contactChip1;
+      document.getElementById("contactChip2").innerHTML = s.contactChip2;
+      document.getElementById("contactVisualCaption").innerText = s.contactVisualCaption;
+
+      document.getElementById("whyKicker").innerText = s.whyKicker;
+      document.getElementById("whyTitle").innerText = s.whyTitle;
+      document.getElementById("whyNote").innerText = s.whyNote;
+      for (let i = 1; i <= 5; i++) {
+          document.getElementById(`whySub${i}`).innerText = s[`whySub${i}`];
+          document.getElementById(`whyHead${i}`).innerText = s[`whyHead${i}`];
+          document.getElementById(`whyDesc${i}`).innerText = s[`whyDesc${i}`];
+      }
+
+      document.getElementById("wfKicker").innerText = s.wfKicker;
+      document.getElementById("wfTitle").innerText = s.wfTitle;
+      document.getElementById("wfNote").innerText = s.wfNote;
+      for (let i = 1; i <= 6; i++) {
+          document.getElementById(`phHead${i}`).innerText = s[`phHead${i}`];
+          document.getElementById(`phDesc${i}`).innerText = s[`phDesc${i}`];
+      }
+
+      document.getElementById("infoKicker").innerText = s.infoKicker;
+      document.getElementById("infoTitle").innerText = s.infoTitle;
+      document.getElementById("lblAddress").innerText = s.lblAddress;
+      document.getElementById("valAddress").innerText = s.valAddress;
+      document.getElementById("lblPhone").innerText = s.lblPhone;
+      document.getElementById("lblEmail").innerText = s.lblEmail;
+      document.getElementById("copyEmailBtn").innerHTML = s.copyBtn;
+      document.getElementById("lblWeb").innerText = s.lblWeb;
+      document.getElementById("officeHoursText").innerHTML = s.officeHoursText;
+
+      document.getElementById("formKicker").innerText = s.formKicker;
+      document.getElementById("formTitle").innerText = s.formTitle;
+      document.getElementById("lblCName").innerHTML = s.lblCName;
+      document.getElementById("cName").placeholder = s.phCName;
+      document.getElementById("lblCOrg").innerText = s.lblCOrg;
+      document.getElementById("cOrg").placeholder = s.phCOrg;
+      document.getElementById("lblCEmail").innerHTML = s.lblCEmail;
+      document.getElementById("lblCPhone").innerText = s.lblCPhone;
+      document.getElementById("lblCService").innerHTML = s.lblCService;
+      document.getElementById("optDefault").innerText = s.optDefault;
+      document.getElementById("optWater").innerText = s.optWater;
+      document.getElementById("optDesign").innerText = s.optDesign;
+      document.getElementById("optSurveys").innerText = s.optSurveys;
+      document.getElementById("optRehab").innerText = s.optRehab;
+      document.getElementById("optTender").innerText = s.optTender;
+      document.getElementById("optGeneral").innerText = s.optGeneral;
+      document.getElementById("lblCMessage").innerHTML = s.lblCMessage;
+      document.getElementById("cMessage").placeholder = s.phCMessage;
+      document.getElementById("confidentialText").innerText = s.confidentialText;
+      document.getElementById("submitBtnText").innerText = s.submitBtnText;
+
+      document.getElementById("footerEmblemSub").innerText = s.footerEmblemSub;
+      document.getElementById("footerCompanyHeading").innerHTML = s.footerCompanyHeading;
+      document.getElementById("fNavHome").innerText = s.navHome;
+      document.getElementById("fNavProjects").innerText = s.navProjects;
+      document.getElementById("fNavCore").innerText = s.navCore;
+      document.getElementById("fNavExperts").innerText = s.navExperts;
+      document.getElementById("fNavContact").innerText = s.navContact;
+      document.getElementById("footerRightNote").innerHTML = s.footerRightNote;
+      document.getElementById("footerCopyright").innerHTML = s.footerCopyright;
+      document.getElementById("footerBottomTag").innerText = s.footerBottomTag;
+    }
+
+    function selectLanguage(lang) {
+      currentLang = (lang === "ar" || lang === "en") ? lang : "en";
+      localStorage.setItem("PEC_PORTAL_LANG", currentLang);
+
+      const url = new URL(window.location);
+      url.searchParams.set("lang", currentLang);
+      window.history.replaceState({}, "", url);
+
+      document.querySelectorAll(".lang-flag-btn").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
+      });
+
+      applyStaticTranslations();
+      syncAdminLinks(currentLang);
+      renderHomeMenu();
+      renderTopNav();
+      setWelcomeSlide(currentWelcomeSlide, true);
+
+      if (viewMode === "home" && portfolioData.length > 0) {
+          const idx = homeSlideIdx % portfolioData.length;
+          previewHome(portfolioData[idx].id);
+      } else if (viewMode === "detail") {
+          renderAccordion();
+          renderDetailContent();
+      } else if (viewMode === "core") {
+          renderCoreServicesContent();
+      } else if (viewMode === "experts") {
+          renderExpertsSidebar();
+          renderExpertsContent();
+      }
+    }
+
+    function getCategory(catId) {
+      return portfolioData.find(c => c.id === catId) || portfolioData[0];
+    }
+
+    function openFirstCategory() {
+      if (portfolioData.length > 0) {
+        openDetail(portfolioData[0].id);
+      }
+    }
+
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById("portalWrapper").setAttribute("data-view", mode);
+    }
+
+    function triggerCardPop(el) {
+      if (!el) return;
+      el.classList.remove("content-animate-in");
+      void el.offsetWidth;
+      el.classList.add("content-animate-in");
+    }
+
+    function triggerScrollAnimations(scopeEl = document) {
+      const targets = scopeEl.querySelectorAll(".reveal-item, #workflowTimelineTrack");
+      if (!targets.length) return;
+
+      targets.forEach(el => el.classList.remove("is-revealed"));
+
+      if (revealObserver) {
+          revealObserver.disconnect();
+      }
+
+      if (!("IntersectionObserver" in window)) {
+          targets.forEach(el => el.classList.add("is-revealed"));
+          return;
+      }
+
+      revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+          if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+          }
+          });
+      }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+
+      requestAnimationFrame(() => {
+          targets.forEach(el => revealObserver.observe(el));
+      });
+    }
+
+    function swapImageSmooth(imgEl, newSrc) {
+      if (!imgEl || !newSrc) return;
+      if (imgEl.getAttribute("src") !== newSrc) {
+          imgEl.classList.add("is-fading");
+          setTimeout(() => {
+          imgEl.setAttribute("src", newSrc);
+          imgEl.classList.remove("is-fading");
+          }, 120);
+      }
+    }
+
+    function setWelcomeSlide(index, instant = false) {
+      currentWelcomeSlide = index;
+      const slide = welcomeSlidesData[index];
+      if (!slide) return;
+
+      const leftImg = document.getElementById("welcomeLeftImg");
+      const leftOverlay = document.getElementById("welcomeLeftOverlay");
+      const rightContent = document.getElementById("welcomeRightContent");
+
+      const updateDom = () => {
+          leftImg.src = slide.leftImg;
+          document.getElementById("welcomeLeftTitle").innerText = t(slide.leftTitle);
+          document.getElementById("welcomeLeftText").innerText = t(slide.leftText);
+          document.getElementById("welcomeRightTitle").innerHTML = t(slide.rightTitleHtml);
+          document.getElementById("welcomeRightP1").innerText = t(slide.p1);
+          document.getElementById("welcomeRightP2").innerText = t(slide.p2);
+          leftOverlay.style.opacity = "1";
+          rightContent.style.opacity = "1";
+      };
+
+      if (instant) {
+          updateDom();
+      } else {
+          leftOverlay.style.opacity = "0.35";
+          rightContent.style.opacity = "0.35";
+          setTimeout(updateDom, 140);
+      }
+
+      document.querySelectorAll(".welcome-dot-btn").forEach((dot, idx) => {
+          dot.classList.toggle("is-active", idx === index);
+      });
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      document.getElementById("newsletterMsg").classList.add("is-shown");
+      e.target.reset();
+    }
+
+    function previewHome(catId) {
+      if (!portfolioData.length) return;
+      const idx = portfolioData.findIndex(c => c.id === catId);
+      if (idx !== -1) homeSlideIdx = idx;
+      const cat = getCategory(catId);
+      if (!cat) return;
+
+      swapImageSmooth(document.getElementById("homeHeroImg"), cat.heroImage);
+      document.getElementById("homeCaptionTitle").innerText = t(cat.heroCaption);
+      document.getElementById("homeCaptionEyebrow").innerHTML = UI_STRINGS[currentLang].eyebrowHtml;
+
+      document.querySelectorAll("#homeOverlayMenu a").forEach(a => {
+          a.classList.toggle("active-hover", a.dataset.cat === cat.id);
+      });
+    }
+
+    function previewDetail(catId, customImg = null, customTitle = null) {
+      const cat = getCategory(catId);
+      if (!cat) return;
+      swapImageSmooth(document.getElementById("detailHeroImg"), customImg || cat.heroImage);
+      document.getElementById("detailBannerTitle").innerText = customTitle || t(cat.heroCaption);
+      document.getElementById("detailBannerEyebrow").innerHTML = UI_STRINGS[currentLang].eyebrowHtml;
+    }
+
+    function showHome() {
+      setView("home");
+      renderTopNav();
+      if (portfolioData.length > 0) {
+        previewHome(portfolioData[0].id);
+      }
+      triggerScrollAnimations(document.getElementById("homeBannerArea"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDetail(catId, itemId = null) {
+      const cat = getCategory(catId);
+      if (!cat) return;
+      activeCatId = cat.id;
+      activeItemId = itemId || (cat.items && cat.items.length > 0 ? cat.items[0].id : null);
+      openCatId = cat.id;
+
+      setView("detail");
+      renderTopNav();
+      renderAccordion();
+      renderDetailContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCoreServicesPage(subItemId = null) {
+      activeCatId = "cat_core_services";
+      activeCoreSubId = subItemId;
+      if (!subItemId) activeCoreFilter = "all";
+
+      setView("core");
+      renderTopNav();
+      renderCoreServicesContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openExpertsPage(expertId = null) {
+      activeCatId = "cat_experts";
+      activeExpertId = expertId;
+
+      setView("experts");
+      renderTopNav();
+      renderExpertsSidebar();
+      renderExpertsContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openContactPage() {
+      activeCatId = "cat_contact";
+      setView("contact");
+      renderTopNav();
+      triggerScrollAnimations(document.getElementById("contactPageView"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCoreServicesDropdown() {
+      const menu = document.getElementById("coreServicesNavDropdown");
+      if (!menu) return;
+
+      const subOnly = coreServicesData.services.filter(s => s.hasSubPage);
+      menu.innerHTML = subOnly.map(item => `
+          <li>
+          <a class="${viewMode === 'core' && activeCoreSubId === item.id ? 'active-drop' : ''}"
+              onclick="openCoreServicesPage('${item.id}')">
+              <span class="drop-num">${item.number}</span>
+              <span>${t(item.title)}</span>
+          </a>
+          </li>
+      `).join("");
+    }
+
+    function renderExpertsDropdown() {
+      const menu = document.getElementById("expertsNavDropdown");
+      if (!menu) return;
+
+      menu.innerHTML = expertsData.map(exp => `
+          <li>
+          <a class="${viewMode === 'experts' && activeExpertId === exp.id ? 'active-drop' : ''}"
+              onclick="openExpertsPage('${exp.id}')">
+              <span>${t(exp.name)}</span>
+          </a>
+          </li>
+      `).join("");
+    }
+
+    function renderExpertsSidebar() {
+      const list = document.getElementById("expertsSidebarList");
+      list.innerHTML = expertsData.map(exp => `
+          <li>
+          <a class="${activeExpertId === exp.id ? 'is-active' : ''}"
+              onclick="openExpertsPage('${exp.id}')">
+              ${t(exp.name)}
+          </a>
+          </li>
+      `).join("");
+    }
+
+    function renderHomeMenu() {
+      const ul = document.getElementById("homeOverlayMenu");
+      ul.innerHTML = "";
+      portfolioData.forEach(cat => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.dataset.cat = cat.id;
+          a.innerHTML = `<span>${t(cat.title)}</span>`;
+          a.onmouseenter = () => previewHome(cat.id);
+          a.onclick = () => openDetail(cat.id);
+          li.appendChild(a);
+          ul.appendChild(li);
+      });
+    }
+
+    function renderTopNav() {
+      document.querySelectorAll("#topMenu > li > a").forEach(a => {
+          a.classList.remove("active-nav");
+          if (viewMode === "home" && a.dataset.mode === "home") {
+          a.classList.add("active-nav");
+          } else if (viewMode === "core" && a.dataset.cat === "cat_core_services") {
+          a.classList.add("active-nav");
+          } else if (viewMode === "experts" && a.dataset.cat === "cat_experts") {
+          a.classList.add("active-nav");
+          } else if (viewMode === "contact" && a.dataset.cat === "cat_contact") {
+          a.classList.add("active-nav");
+          } else if (viewMode === "detail" && a.dataset.cat === "projects") {
+          a.classList.add("active-nav");
+          }
+      });
+
+      renderCoreServicesDropdown();
+      renderExpertsDropdown();
+    }
+
+    function renderAccordion() {
+      const container = document.getElementById("accordionContainer");
+      container.innerHTML = "";
+
+      portfolioData.forEach(cat => {
+          const isOpen = openCatId === cat.id;
+          const isActiveCat = activeCatId === cat.id;
+          const itemWrap = document.createElement("div");
+          itemWrap.className = `accordion-item ${isOpen ? "open" : ""} ${isActiveCat ? "active-cat" : ""}`;
+
+          const header = document.createElement("div");
+          header.className = "accordion-header";
+          header.innerHTML = `<span>${t(cat.title)}</span>`;
+          header.onclick = (e) => {
+          e.stopPropagation();
+          if (openCatId === cat.id) {
+              openCatId = null;
+          } else {
+              openCatId = cat.id;
+              activeCatId = cat.id;
+              if (cat.items && cat.items.length > 0) {
+              activeItemId = cat.items[0].id;
+              renderDetailContent();
+              } else {
+              activeItemId = null;
+              renderDetailContent();
+              }
+          }
+          renderAccordion();
+          };
+
+          const body = document.createElement("div");
+          body.className = "accordion-body";
+
+          (cat.items || []).forEach(item => {
+          const isSelected = activeCatId === cat.id && activeItemId === item.id;
+          const link = document.createElement("a");
+          link.className = `sub-item-link ${isSelected ? "active-item" : ""}`;
+          link.innerText = t(item.title);
+          link.onclick = (e) => {
+              e.stopPropagation();
+              activeCatId = cat.id;
+              activeItemId = item.id;
+              openCatId = cat.id;
+              renderTopNav();
+              renderAccordion();
+              renderDetailContent();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+          body.appendChild(link);
+          });
+
+          itemWrap.appendChild(header);
+          itemWrap.appendChild(body);
+          container.appendChild(itemWrap);
+      });
+    }
+
+    function renderDetailContent() {
+      const cat = getCategory(activeCatId);
+      if (!cat) return;
+      triggerCardPop(document.getElementById("detailContentCard"));
+
+      if (!cat.items || cat.items.length === 0) {
+        previewDetail(cat.id, cat.heroImage, t(cat.title));
+        document.getElementById("displayTitle").innerText = t(cat.title);
+        document.getElementById("displayBody").innerHTML = `<p>${t(cat.heroCaption)}</p><p style="color:#718096; font-size:13.5px;">No projects added to this category yet.</p>`;
+        return;
+      }
+
+      const item = cat.items.find(i => i.id === activeItemId) || cat.items[0];
+      activeItemId = item.id;
+
+      previewDetail(cat.id, item.image || cat.heroImage, t(cat.title));
+      document.getElementById("displayTitle").innerText = t(item.title);
+
+      let metaHtml = "";
+      const localizedMeta = item.meta ? (item.meta[currentLang] || item.meta.en) : null;
+      if (localizedMeta && Object.keys(localizedMeta).length > 0) {
+          metaHtml = '<div class="meta-box">';
+          for (const [k, v] of Object.entries(localizedMeta)) {
+          const cleanKey = k.replace(/_/g, " ");
+          metaHtml += `<div><strong>${cleanKey}:</strong> ${v}</div>`;
+          }
+          metaHtml += "</div>";
+      }
+
+      const galleryPhotos = (item.gallery && item.gallery.length > 0) ? item.gallery : (item.image ? [item.image] : []);
+
+      const galleryHtml = galleryPhotos.length > 0 ? `
+          <div class="project-gallery-grid">
+          ${galleryPhotos.map((photoSrc, idx) => `
+              <div class="project-gallery-item">
+              <img src="${photoSrc}" alt="${t(item.title)} - ${idx + 1}">
+              </div>
+          `).join("")}
+          </div>
+      ` : "";
+
+      document.getElementById("displayBody").innerHTML = metaHtml + t(item.content) + galleryHtml;
+    }
+
+    function buildCoreServiceCardHtml(srv, idx) {
+      const s = UI_STRINGS[currentLang];
+      const localizedMeta = srv.meta ? (srv.meta[currentLang] || srv.meta.en || {}) : {};
+      const specsHtml = Object.entries(localizedMeta).map(([k, v]) => `
+          <div class="spec-line">
+          <i class="fa-solid fa-check"></i>
+          <span><strong>${k}:</strong> ${v}</span>
+          </div>
+      `).join("");
+
+      const clickAttr = srv.hasSubPage ? `onclick="openCoreServicesPage('${srv.id}')"` : "";
+      const clickableClass = srv.hasSubPage ? "is-clickable" : "";
+      const subBadgeHtml = srv.hasSubPage
+          ? `<span class="core-card-subpage-tag"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${s.divisionPage}</span>`
+          : "";
+      const footerActionHtml = srv.hasSubPage
+          ? `<div class="core-card-action">
+              <span class="core-explore-link">
+              <span>${s.openDivisionPage}</span>
+              <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+              </span>
+          </div>`
+          : "";
+
+      return `
+          <article class="core-service-card ${clickableClass} reveal-item" style="--stagger-delay: ${idx * 80}ms;" ${clickAttr}>
+          <div class="core-card-media">
+              <img src="${srv.image}" alt="${t(srv.title)}">
+              <span class="core-card-num-badge">${s.serviceBadge} ${srv.number}</span>
+              ${subBadgeHtml}
+          </div>
+          <div class="core-card-body">
+              <div class="core-card-title-row">
+              <span class="core-card-icon"><i class="fa-solid ${srv.icon || 'fa-gear'}"></i></span>
+              <h3>${t(srv.title)}</h3>
+              </div>
+              <p class="core-card-desc">${t(srv.description)}</p>
+              <div class="core-card-specs">${specsHtml}</div>
+              ${footerActionHtml}
+          </div>
+          </article>
+      `;
+    }
+
+    function renderCoreServicesContent() {
+      const s = UI_STRINGS[currentLang];
+      const cardEl = document.getElementById("coreContentCard");
+      const headerRow = document.getElementById("coreCardHeaderRow");
+      const titleWrap = document.getElementById("coreCardTitleWrap");
+      const heroImg = document.getElementById("coreHeroImg");
+      const bannerEyebrow = document.getElementById("coreBannerEyebrow");
+      const bannerTitle = document.getElementById("coreBannerTitle");
+      const displayEyebrow = document.getElementById("coreDisplayEyebrow");
+      const displayTitle = document.getElementById("coreDisplayTitle");
+      const displayBody = document.getElementById("coreDisplayBody");
+
+      triggerCardPop(cardEl);
+
+      if (!activeCoreSubId) {
+          titleWrap.style.display = "block";
+          headerRow.classList.remove("is-compact");
+
+          swapImageSmooth(heroImg, coreServicesData.heroImage);
+          bannerEyebrow.innerHTML = s.eyebrowHtml;
+          bannerTitle.innerText = t(coreServicesData.heroCaption);
+          displayEyebrow.innerText = s.coreDisplayEyebrow;
+          displayTitle.innerText = t(coreServicesData.title);
+
+          const surveysList = coreServicesData.services.filter(srv => srv.category === "surveys");
+          const designList = coreServicesData.services.filter(srv => srv.category !== "surveys");
+
+          const cardsContainerHtml = `
+              <div class="core-all-wrapper">
+              ${surveysList.length ? `<div class="core-row-two">${surveysList.map((srv, i) => buildCoreServiceCardHtml(srv, i)).join("")}</div>` : ""}
+              ${designList.length ? `<div class="core-row-three">${designList.map((srv, i) => buildCoreServiceCardHtml(srv, i + surveysList.length)).join("")}</div>` : ""}
+              </div>
+          `;
+
+          displayBody.innerHTML = `
+          <div class="core-toolbar-row">
+              <p class="core-intro-lead">
+              ${s.coreIntroLead}
+              </p>
+          </div>
+          ${cardsContainerHtml}
+          `;
+
+          triggerScrollAnimations(cardEl);
+          return;
+      }
+
+      const subItem = coreServicesData.services.find(i => i.id === activeCoreSubId);
+      if (!subItem) return;
+
+      const otherSub = coreServicesData.services.find(i => i.hasSubPage && i.id !== subItem.id);
+
+      titleWrap.style.display = "none";
+      headerRow.classList.add("is-compact");
+
+      swapImageSmooth(heroImg, subItem.image);
+      bannerEyebrow.innerText = `${t(coreServicesData.title)} | ${s.serviceBadge} ${subItem.number}`;
+      bannerTitle.innerText = t(subItem.title);
+
+      let metaHtml = "";
+      const localizedMeta = subItem.meta ? (subItem.meta[currentLang] || subItem.meta.en) : null;
+      if (localizedMeta && Object.keys(localizedMeta).length > 0) {
+          metaHtml = '<div class="meta-box">';
+          for (const [k, v] of Object.entries(localizedMeta)) {
+          metaHtml += `<div><strong>${k}:</strong> ${v}</div>`;
+          }
+          metaHtml += "</div>";
+      }
+
+      displayBody.innerHTML = `
+          ${metaHtml}
+          ${t(subItem.content)}
+          <div class="subpage-nav-bar">
+          <button class="back-core-btn" onclick="openCoreServicesPage(null)">
+              <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-right' : 'fa-arrow-left'}"></i>
+              <span>${s.backToCore}</span>
+          </button>
+          ${otherSub ? `
+              <button class="back-core-btn" onclick="openCoreServicesPage('${otherSub.id}')">
+              <span>${s.serviceBadge} ${otherSub.number}: ${t(otherSub.title)}</span>
+              <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+              </button>
+          ` : ""}
+          </div>
+      `;
+    }
+
+    function renderExpertsContent() {
+      const s = UI_STRINGS[currentLang];
+      const bodyEl = document.getElementById("expertPageBody");
+      const cardEl = document.getElementById("expertContentCard");
+
+      triggerCardPop(cardEl);
+
+      if (!activeExpertId) {
+          const cardsHtml = expertsData.map((exp, idx) => {
+          const bioArr = exp.bio[currentLang] || exp.bio.en || [];
+          const shortBio = bioArr[0] || "";
+          return `
+              <article class="expert-summary-card reveal-item" style="--stagger-delay: ${idx * 90}ms;" onclick="openExpertsPage('${exp.id}')">
+              <div class="expert-card-top-flex">
+                  <img class="expert-card-thumb" src="${exp.photo}" alt="${t(exp.name)}">
+                  <div class="expert-card-head-info">
+                  <h3>${t(exp.name)}</h3>
+                  <p>${t(exp.role)}</p>
+                  </div>
+              </div>
+              <div class="expert-card-excerpt">
+                  <p>${shortBio}</p>
+                  <div class="expert-card-footer">
+                  <span><i class="fa-solid fa-location-dot"></i> ${t(exp.location)}</span>
+                  <span class="view-profile-cta">
+                      <span>${s.viewFullProfile}</span>
+                      <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+                  </span>
+                  </div>
+              </div>
+              </article>
+          `;
+          }).join("");
+
+          bodyEl.innerHTML = `
+          <h1 class="section-main-title" style="margin-bottom: 12px;">${s.allExpertsHeading}</h1>
+          <p class="all-experts-intro">${s.allExpertsIntro}</p>
+          <div class="all-experts-grid">
+              ${cardsHtml}
+          </div>
+          `;
+
+          triggerScrollAnimations(cardEl);
+          return;
+      }
+
+      const exp = expertsData.find(e => e.id === activeExpertId) || expertsData[0];
+      if (!exp) return;
+
+      activeExpertId = exp.id;
+      const bioArr = exp.bio[currentLang] || exp.bio.en || [];
+
+      bodyEl.innerHTML = `
+          <div class="expert-profile-header">
+          <img class="expert-profile-img" src="${exp.photo}" alt="${t(exp.name)}">
+          <div class="expert-profile-meta">
+              <h2>${t(exp.name)}</h2>
+              <div class="expert-profile-role">${t(exp.role)}</div>
+              <div class="expert-contact-pills">
+              <a class="expert-pill" href="mailto:${exp.email}">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>${exp.email}</span>
+              </a>
+              <span class="expert-pill" style="cursor:default;">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>${t(exp.location)}</span>
+              </span>
+              </div>
+          </div>
+          </div>
+          <div class="expert-bio-section">
+          ${bioArr.map(p => `<p>${p}</p>`).join("")}
+          </div>
+          <div class="subpage-nav-bar">
+          <button class="back-core-btn" onclick="openExpertsPage(null)">
+              <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-right' : 'fa-arrow-left'}"></i>
+              <span>${s.backToAllExperts}</span>
+          </button>
+          </div>
+      `;
+    }
+
+    function copyEmail(email, btn) {
+      const s = UI_STRINGS[currentLang];
+      if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).then(() => {
+          btn.innerHTML = s.copiedBtn;
+          setTimeout(() => { btn.innerHTML = UI_STRINGS[currentLang].copyBtn; }, 1800);
+          });
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("cName").value.trim();
+      const refNum = "PEC-" + Math.floor(1000 + Math.random() * 9000);
+      const feedback = document.getElementById("contactFeedback");
+      const feedbackText = document.getElementById("contactFeedbackText");
+
+      if (currentLang === "ar") {
+          feedbackText.innerHTML = `
+          <strong>تم تسجيل الاستفسار بنجاح (الرقم المرجعي: ${refNum})</strong><br>
+          شكراً لك${nameVal ? "، " + nameVal : ""}. تم تسجيل رسالتك لدى مكتبنا الهندسي في حلب وستتم مراجعتها والرد عليها في أقرب وقت.
+          `;
+      } else {
+          feedbackText.innerHTML = `
+          <strong>Inquiry Logged (Reference: ${refNum})</strong><br>
+          Thank you${nameVal ? ", " + nameVal : ""}. Your message has been registered with our Aleppo engineering desk and will be reviewed shortly.
+          `;
+      }
+      feedback.classList.add("is-success");
+      e.target.reset();
+    }
+
+    const homeArea = document.getElementById("homeBannerArea");
+    homeArea.addEventListener("mouseenter", () => { isHomeHovered = true; });
+    homeArea.addEventListener("mouseleave", () => { isHomeHovered = false; });
+
+    setInterval(() => {
+      if (viewMode === "home" && !isHomeHovered && portfolioData.length > 0) {
+          homeSlideIdx = (homeSlideIdx + 1) % portfolioData.length;
+          previewHome(portfolioData[homeSlideIdx].id);
+      }
+    }, 5000);
+
+    // تحديث تلقائي فوري في حال تم الحفظ أو تغيير اللغة من تبويب لوحة التحكم (admin.html)
+    window.addEventListener("storage", (e) => {
+      if (e.key === "PEC_PORTAL_LANG" && (e.newValue === "ar" || e.newValue === "en")) {
+        if (currentLang !== e.newValue) {
+          selectLanguage(e.newValue);
+        }
+      }
+      if (e.key === PEC_STORAGE_KEY) {
+        reloadPortalData();
+        initStaticImages();
+        renderHomeMenu();
+        renderTopNav();
+        setWelcomeSlide(currentWelcomeSlide, true);
+        if (viewMode === "home" && portfolioData.length) previewHome(portfolioData[0].id);
+        if (viewMode === "detail") { renderAccordion(); renderDetailContent(); }
+        if (viewMode === "core") renderCoreServicesContent();
+        if (viewMode === "experts") { renderExpertsSidebar(); renderExpertsContent(); }
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initStaticImages();
+      const initialLang = detectPortalLang();
+      selectLanguage(initialLang);
+      triggerScrollAnimations(document.getElementById("homeBannerArea"));
+    });
+</script>
+</body>
+</html>
